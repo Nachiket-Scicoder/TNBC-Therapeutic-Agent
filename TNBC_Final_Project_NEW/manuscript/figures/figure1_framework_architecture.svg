@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900">
+  <defs>
+    <style>
+      .title{font:700 34px Arial;fill:#172033}.label{font:700 21px Arial;fill:#172033}
+      .small{font:16px Arial;fill:#344054}.box{stroke:#344054;stroke-width:2;rx:18;ry:18}
+      .arrow{stroke:#475467;stroke-width:4;fill:none;marker-end:url(#m)}
+      .phase{font:700 18px Arial;fill:#6941C6}
+    </style>
+    <marker id="m" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#475467"/>
+    </marker>
+  </defs>
+  <rect width="1500" height="900" fill="#FCFCFD"/>
+  <text x="750" y="52" text-anchor="middle" class="title">TNBC multi-agent therapeutic reasoning framework</text>
+
+  <text x="45" y="118" class="phase">INPUT</text>
+  <rect x="45" y="140" width="220" height="150" fill="#E0F2FE" class="box"/>
+  <text x="155" y="184" text-anchor="middle" class="label">Patient JSON</text>
+  <text x="155" y="217" text-anchor="middle" class="small">Clinical • pathology</text>
+  <text x="155" y="244" text-anchor="middle" class="small">Genomics • imaging</text>
+  <text x="155" y="271" text-anchor="middle" class="small">Preferences • omics</text>
+
+  <text x="335" y="118" class="phase">PHASE 1 — FOUNDATION</text>
+  <rect x="335" y="140" width="250" height="110" fill="#EEF4FF" class="box"/>
+  <text x="460" y="182" text-anchor="middle" class="label">Clinical Data</text>
+  <text x="460" y="215" text-anchor="middle" class="small">Stage • risk • eligibility</text>
+  <rect x="615" y="140" width="250" height="110" fill="#EEF4FF" class="box"/>
+  <text x="740" y="182" text-anchor="middle" class="label">Genomics</text>
+  <text x="740" y="215" text-anchor="middle" class="small">Variants • pathways • targets</text>
+  <rect x="895" y="140" width="250" height="110" fill="#EEF4FF" class="box"/>
+  <text x="1020" y="182" text-anchor="middle" class="label">Epigenomics</text>
+  <text x="1020" y="215" text-anchor="middle" class="small">miRNA • lncRNA • HPG</text>
+  <rect x="1175" y="140" width="270" height="110" fill="#EEF4FF" class="box"/>
+  <text x="1310" y="182" text-anchor="middle" class="label">Literature RAG</text>
+  <text x="1310" y="215" text-anchor="middle" class="small">Curated trial registry</text>
+
+  <path d="M265 215 L325 215" class="arrow"/>
+  <path d="M585 195 L605 195" class="arrow"/>
+  <path d="M865 195 L885 195" class="arrow"/>
+  <path d="M1145 195 L1165 195" class="arrow"/>
+
+  <text x="335" y="328" class="phase">PHASE 2 — MODALITY PLANNING</text>
+  <rect x="335" y="350" width="300" height="120" fill="#ECFDF3" class="box"/>
+  <text x="485" y="394" text-anchor="middle" class="label">Surgical Planning</text>
+  <text x="485" y="428" text-anchor="middle" class="small">Breast • axilla • pathology</text>
+  <rect x="665" y="350" width="300" height="120" fill="#ECFDF3" class="box"/>
+  <text x="815" y="394" text-anchor="middle" class="label">Radiology / RT</text>
+  <text x="815" y="428" text-anchor="middle" class="small">Imaging • dose • fields</text>
+  <rect x="995" y="350" width="300" height="120" fill="#ECFDF3" class="box"/>
+  <text x="1145" y="394" text-anchor="middle" class="label">Drug Discovery</text>
+  <text x="1145" y="428" text-anchor="middle" class="small">Matching • DDI • trials</text>
+  <path d="M1310 250 C1310 305 485 300 485 340" class="arrow"/>
+  <path d="M1310 250 C1310 305 815 300 815 340" class="arrow"/>
+  <path d="M1310 250 C1310 305 1145 300 1145 340" class="arrow"/>
+
+  <text x="335" y="522" class="phase">PHASE 3 — SYNTHESIS</text>
+  <rect x="500" y="545" width="630" height="120" fill="#FFF4E5" class="box"/>
+  <text x="815" y="590" text-anchor="middle" class="label">Treatment Planning Agent</text>
+  <text x="815" y="624" text-anchor="middle" class="small">Longitudinal multimodal plan • monitoring • human-review flags</text>
+  <path d="M485 470 C485 520 650 520 650 535" class="arrow"/>
+  <path d="M815 470 L815 535" class="arrow"/>
+  <path d="M1145 470 C1145 520 980 520 980 535" class="arrow"/>
+
+  <text x="335" y="715" class="phase">PHASE 4–5 — EVIDENCE, REFLECTION AND REPORT</text>
+  <rect x="335" y="740" width="320" height="110" fill="#F4EBFF" class="box"/>
+  <text x="495" y="782" text-anchor="middle" class="label">Citation Evidence</text>
+  <text x="495" y="816" text-anchor="middle" class="small">Registry • matrix • provenance</text>
+  <rect x="690" y="740" width="320" height="110" fill="#FDECEC" class="box"/>
+  <text x="850" y="782" text-anchor="middle" class="label">3-round Reflection</text>
+  <text x="850" y="816" text-anchor="middle" class="small">Critique • consistency • safety</text>
+  <rect x="1045" y="740" width="400" height="110" fill="#E0F2FE" class="box"/>
+  <text x="1245" y="782" text-anchor="middle" class="label">Auditable report</text>
+  <text x="1245" y="816" text-anchor="middle" class="small">HITL trail • tokens • evidence • disclaimer</text>
+  <path d="M815 665 C815 710 495 705 495 730" class="arrow"/>
+  <path d="M655 795 L680 795" class="arrow"/>
+  <path d="M1010 795 L1035 795" class="arrow"/>
+
+  <rect x="45" y="350" width="220" height="315" fill="#FFFAEB" class="box"/>
+  <text x="155" y="395" text-anchor="middle" class="label">Cross-cutting</text>
+  <text x="155" y="438" text-anchor="middle" class="small">Shared JSON context</text>
+  <text x="155" y="472" text-anchor="middle" class="small">Token + latency logs</text>
+  <text x="155" y="506" text-anchor="middle" class="small">Confidence fields</text>
+  <text x="155" y="540" text-anchor="middle" class="small">Three HITL gates</text>
+  <text x="155" y="574" text-anchor="middle" class="small">Optional MCP tools</text>
+  <text x="155" y="608" text-anchor="middle" class="small">Fail-open JSON parsing</text>
+  <text x="155" y="642" text-anchor="middle" class="small">in current prototype</text>
+</svg>

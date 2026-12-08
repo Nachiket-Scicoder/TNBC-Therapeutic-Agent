@@ -1,0 +1,228 @@
+# ============================================================
+# TNBC Agentic AI Framework v2 — Configuration
+# Model: nvidia/nemotron-3-super-120b-a12b:free via OpenRouter
+# ============================================================
+
+system:
+  name: "TNBC Precision Oncology Agentic AI v2"
+  version: "2.0.0"
+  environment: "development"
+  log_level: "INFO"
+  output_dir: "outputs"
+  log_dir: "logs"
+
+# ── LLM ──────────────────────────────────────────────────────────────────────
+llm:
+  provider: "openrouter"
+  model: "nvidia/nemotron-3-super-120b-a12b:free"
+  base_url: "https://openrouter.ai/api/v1"
+  api_key_env: "OPENROUTER_API_KEY"
+  http_referer: "http://localhost"
+  max_tokens: 256000
+  temperature: 0.1
+  top_p: 0.95
+  timeout: 360
+  retry_attempts: 6
+  retry_delay: 2
+
+  # Token pricing for cost tracking (USD per 1 000 tokens). This OpenRouter
+  # model is free, so estimated cost is recorded as zero.
+  pricing:
+    input_per_1k:  0.0
+    output_per_1k: 0.0
+
+# ── RAG ──────────────────────────────────────────────────────────────────────
+rag:
+  embedding_model: "all-MiniLM-L6-v2"
+  vector_store: "chromadb"
+  collection_name: "tnbc_knowledge_base"
+  chunk_size: 1000
+  chunk_overlap: 200
+  top_k_retrieval: 10
+  similarity_threshold: 0.8
+  persist_directory: "data/chromadb"
+
+# ── Agents ───────────────────────────────────────────────────────────────────
+agents:
+  max_iterations: 25
+  timeout_per_agent: 180
+  enable_reflection: true
+  reflection_rounds: 3
+  consensus_threshold: 0.90
+  enable_human_in_loop: true
+
+  agent_list:
+    - ClinicalDataAgent
+    - GenomicsAgent
+    - EpigenomicBiomarkerAgent
+    - LiteratureRAGAgent
+    - SurgicalPlanningAgent
+    - RadiologyAgent
+    - DrugDiscoveryAgent
+    - TreatmentPlanningAgent
+    - CitationEvidenceAgent
+    - ReflectionAgent
+
+# ── Biological Databases ─────────────────────────────────────────────────────
+databases:
+  pubmed:
+    base_url: "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
+    db: "pubmed"
+    max_results: 100
+    email: "tnbc-ai@research.org"
+    cache_ttl: 3600
+
+  clinicaltrials:
+    base_url: "https://clinicaltrials.gov/api/v2"
+    max_results: 100
+    conditions: ["Triple Negative Breast Cancer", "TNBC"]
+
+  chembl:
+    base_url: "https://www.ebi.ac.uk/chembl/api/data"
+    format: "json"
+    max_results: 100
+
+  uniprot:
+    base_url: "https://rest.uniprot.org"
+    format: "json"
+    max_results: 100
+
+  kegg:
+    base_url: "https://rest.kegg.jp"
+
+  tcga:
+    base_url: "https://api.gdc.cancer.gov"
+    project: "TCGA-BRCA"
+
+  opentargets:
+    base_url: "https://api.platform.opentargets.org/api/v4/graphql"
+
+  civic:
+    base_url: "https://civicdb.org/api/graphql"
+
+# ── MCP ──────────────────────────────────────────────────────────────────────
+mcp:
+  server:
+    host: "127.0.0.1"
+    port: 8765
+    transport: "stdio"
+    max_connections: 20
+  tools:
+    - pubmed_search
+    - clinicaltrials_search
+    - drug_database_query
+    - genomics_query
+    - patient_risk_assessment
+    - generate_treatment_plan
+    - flag_for_human_review
+    - biomarker_lookup
+    - genomic_interpretation
+
+# ── Human-in-the-Loop ────────────────────────────────────────────────────────
+human_in_loop:
+  enabled: true
+  approval_required_for:
+    - treatment_plan_finalization
+    - high_risk_drug_combinations
+    - experimental_therapies
+    - surgical_recommendations
+  notification_channels:
+    - console
+    - file_log
+  timeout_seconds: 300
+  auto_escalate: true
+
+# ── Treatment Modalities ─────────────────────────────────────────────────────
+treatment_modalities:
+  chemotherapy:
+    regimens:
+      - name: "AC-T"
+        drugs: ["Doxorubicin", "Cyclophosphamide", "Paclitaxel"]
+        indication: "Early-stage TNBC"
+      - name: "Carboplatin-Paclitaxel"
+        drugs: ["Carboplatin", "Paclitaxel"]
+        indication: "Advanced TNBC"
+      - name: "NeoPACT"
+        drugs: ["Pembrolizumab", "Carboplatin", "Docetaxel"]
+        indication: "Neoadjuvant TNBC"
+      - name: "Capecitabine"
+        drugs: ["Capecitabine"]
+        indication: "Residual disease post-neoadjuvant"
+      - name: "Eribulin"
+        drugs: ["Eribulin"]
+        indication: "Metastatic TNBC, >=2 prior regimens"
+
+  immunotherapy:
+    agents:
+      - name: "Pembrolizumab"
+        target: "PD-1"
+        biomarker: "PD-L1 CPS >=10"
+        fda_approved: true
+      - name: "Atezolizumab"
+        target: "PD-L1"
+        biomarker: "PD-L1 IC >=1%"
+        fda_approved: true
+
+  targeted_therapy:
+    parp_inhibitors:
+      - name: "Olaparib"
+        target: "PARP1/2"
+        biomarker: "BRCA1/2 mutation"
+        fda_approved: true
+      - name: "Talazoparib"
+        target: "PARP1/2"
+        biomarker: "BRCA1/2 mutation"
+        fda_approved: true
+    adc:
+      - name: "Sacituzumab govitecan"
+        target: "TROP-2"
+        fda_approved: true
+
+  surgery:
+    types:
+      - name: "Lumpectomy"
+        indication: "Stage I-II, adequate margins"
+      - name: "Mastectomy"
+        indication: "Stage II-III, BRCA1 carrier, multifocal"
+      - name: "Modified Radical Mastectomy"
+        indication: "Locally advanced, lymph node involvement"
+      - name: "Sentinel Lymph Node Biopsy"
+        indication: "Clinically node-negative, staging"
+      - name: "Axillary Lymph Node Dissection"
+        indication: "Positive sentinel node, nodal disease"
+
+  radiation:
+    types:
+      - name: "Whole Breast Irradiation"
+        dose: "40 Gy in 15 fractions"
+        indication: "Post-lumpectomy"
+      - name: "Chest Wall Irradiation"
+        dose: "45-50.4 Gy in 25-28 fractions"
+        indication: "Post-mastectomy, T3-T4 or N+"
+      - name: "Regional Nodal Irradiation"
+        dose: "45-50 Gy"
+        indication: ">=4 positive lymph nodes"
+      - name: "SBRT"
+        dose: "24-30 Gy in 3-5 fractions"
+        indication: "Oligometastatic disease"
+
+# ── Reflection ───────────────────────────────────────────────────────────────
+reflection:
+  enabled: true
+  max_rounds: 3
+  critique_dimensions:
+    - evidence_quality
+    - clinical_guideline_compliance
+    - drug_interaction_safety
+    - patient_specific_factors
+    - toxicity_risk
+  improvement_threshold: 0.85
+
+# ── Report ───────────────────────────────────────────────────────────────────
+report:
+  format: "markdown"
+  include_citations: true
+  include_evidence_grades: true
+  include_token_summary: true    # NEW — token usage appended to report
+  max_treatment_options: 5
+  citation_style: "APA"

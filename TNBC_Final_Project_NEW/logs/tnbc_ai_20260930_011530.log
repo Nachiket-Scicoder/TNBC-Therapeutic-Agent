@@ -1,0 +1,72 @@
+2026-09-30 01:15:30 | INFO     | orchestrator.orchestrator:__init__:74 | Initialising TNBC Agentic AI v2 framework (model: nvidia/nemotron-3-super-120b-a12b:free)
+2026-09-30 01:15:30 | INFO     | agents.base_agent:__init__:78 | Agent 'ClinicalDataAgent' initialised [f3e0df66] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-30 01:15:31 | INFO     | agents.base_agent:__init__:78 | Agent 'GenomicsAgent' initialised [8df447e7] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-30 01:15:31 | INFO     | agents.base_agent:__init__:78 | Agent 'EpigenomicBiomarkerAgent' initialised [449d6776] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-30 01:15:31 | INFO     | agents.base_agent:__init__:78 | Agent 'LiteratureRAGAgent' initialised [85cdc7df] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-30 01:15:31 | INFO     | agents.base_agent:__init__:78 | Agent 'SurgicalPlanningAgent' initialised [b0953ce9] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-30 01:15:32 | INFO     | agents.base_agent:__init__:78 | Agent 'RadiologyAgent' initialised [1a98b87f] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-30 01:15:32 | INFO     | agents.base_agent:__init__:78 | Agent 'DrugDiscoveryAgent' initialised [5a0c1a9d] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-30 01:15:32 | INFO     | agents.base_agent:__init__:78 | Agent 'TreatmentPlanningAgent' initialised [0b964f47] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-30 01:15:32 | INFO     | agents.base_agent:__init__:78 | Agent 'CitationEvidenceAgent' initialised [a5f252ee] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-30 01:15:32 | INFO     | agents.base_agent:__init__:78 | Agent 'ReflectionAgent' initialised [07cd72a2] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-30 01:15:32 | INFO     | orchestrator.orchestrator:__init__:94 | HITL disabled — autonomous mode
+2026-09-30 01:15:32 | INFO     | orchestrator.orchestrator:__init__:99 | Orchestrator ready. 10 agents initialised.
+2026-09-30 01:15:32 | INFO     | orchestrator.orchestrator:run:113 | Loading patient: data/random_patient_tnbc_2026_014.json
+2026-09-30 01:15:32 | INFO     | agents.clinical_data_agent:run:65 | [ClinicalDataAgent] Processing clinical data for TNBC-2026-014
+2026-09-30 01:16:02 | INFO     | agents.base_agent:reflect:346 | [ClinicalDataAgent] Reflecting on initial output…
+2026-09-30 01:16:43 | INFO     | agents.base_agent:reflect:384 | [ClinicalDataAgent] Reflection score: 0.580
+2026-09-30 01:16:43 | INFO     | utils.core:print_live_summary:260 | [Tokens] ClinicalDataAgent              | in= 2,866 out= 7,150 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-30 01:16:43 | SUCCESS  | agents.clinical_data_agent:run:152 | [ClinicalDataAgent] Complete | subtype=M | risk=High
+2026-09-30 01:16:43 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] ClinicalDataAgent done | confidence=0.85 | pipeline_cost=$0.00000
+2026-09-30 01:16:43 | INFO     | agents.genomics_agent:run:71 | [GenomicsAgent] Analysing genomics for TNBC-2026-014
+2026-09-30 01:17:21 | INFO     | agents.base_agent:reflect:346 | [GenomicsAgent] Reflecting on initial output…
+2026-09-30 01:18:24 | WARNING  | agents.base_agent:_parse_json_response:313 | [GenomicsAgent] JSON parse failed after all repair attempts; returning raw text
+2026-09-30 01:18:24 | INFO     | agents.base_agent:reflect:384 | [GenomicsAgent] Reflection score: 0.000
+2026-09-30 01:18:24 | INFO     | utils.core:print_live_summary:260 | [Tokens] GenomicsAgent                  | in= 2,377 out= 5,793 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-30 01:18:24 | SUCCESS  | agents.genomics_agent:run:172 | [GenomicsAgent] Complete | actionable=3 | targets=5
+2026-09-30 01:18:24 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] GenomicsAgent done | confidence=0.95 | pipeline_cost=$0.00000
+2026-09-30 01:18:24 | INFO     | agents.epigenomic_biomarker_agent:run:299 | [EpigenomicBiomarkerAgent] Analysing epigenomic biomarkers for TNBC-2026-014
+2026-09-30 01:19:37 | INFO     | agents.base_agent:reflect:346 | [EpigenomicBiomarkerAgent] Reflecting on initial output…
+2026-09-30 01:20:46 | INFO     | agents.base_agent:reflect:384 | [EpigenomicBiomarkerAgent] Reflection score: 0.340
+2026-09-30 01:20:46 | INFO     | utils.core:print_live_summary:260 | [Tokens] EpigenomicBiomarkerAgent       | in=11,211 out=14,142 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-30 01:20:46 | SUCCESS  | agents.epigenomic_biomarker_agent:run:642 | [EpigenomicBiomarkerAgent] Complete | confidence=N/A | pathways=0
+2026-09-30 01:20:46 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] EpigenomicBiomarkerAgent done | confidence=0.88 | pipeline_cost=$0.00000
+2026-09-30 01:20:47 | INFO     | agents.literature_rag_agent:run:130 | [LiteratureRAGAgent] Retrieving literature for TNBC-2026-014
+2026-09-30 01:21:19 | INFO     | agents.base_agent:reflect:346 | [LiteratureRAGAgent] Reflecting on initial output…
+2026-09-30 01:25:12 | INFO     | agents.base_agent:reflect:384 | [LiteratureRAGAgent] Reflection score: 0.630
+2026-09-30 01:25:12 | INFO     | utils.core:print_live_summary:260 | [Tokens] LiteratureRAGAgent             | in= 4,713 out=10,229 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-30 01:25:12 | SUCCESS  | agents.literature_rag_agent:run:234 | [LiteratureRAGAgent] Complete | trials=8
+2026-09-30 01:25:12 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] LiteratureRAGAgent done | confidence=0.88 | pipeline_cost=$0.00000
+2026-09-30 01:25:12 | INFO     | agents.surgical_planning_agent:run:53 | [SurgicalPlanningAgent] Planning surgery for TNBC-2026-014
+2026-09-30 01:25:29 | INFO     | utils.core:print_live_summary:260 | [Tokens] SurgicalPlanningAgent          | in= 1,038 out= 1,955 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-30 01:25:29 | SUCCESS  | agents.surgical_planning_agent:run:130 | [SurgicalPlanningAgent] Complete | surgery=Right-sided modified radical mastectomy with axillary lymph node dissection, immediate reconstruction discussion, and consideration of contralateral prophylactic mastectomy due to BRCA1 germline mutation.
+2026-09-30 01:25:29 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] SurgicalPlanningAgent done | confidence=0.92 | pipeline_cost=$0.00000
+2026-09-30 01:25:29 | INFO     | agents.radiology_agent:run:55 | [RadiologyAgent] Planning radiation therapy for TNBC-2026-014
+2026-09-30 01:28:33 | INFO     | utils.core:print_live_summary:260 | [Tokens] RadiologyAgent                 | in= 1,510 out=10,962 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-30 01:28:33 | SUCCESS  | agents.radiology_agent:run:130 | [RadiologyAgent] Complete
+2026-09-30 01:28:33 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] RadiologyAgent done | confidence=0.88 | pipeline_cost=$0.00000
+2026-09-30 01:28:33 | INFO     | agents.drug_discovery_agent:run:67 | [DrugDiscoveryAgent] Querying drug landscape for TNBC-2026-014
+2026-09-30 01:30:43 | INFO     | utils.core:print_live_summary:260 | [Tokens] DrugDiscoveryAgent             | in= 2,513 out= 3,735 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-30 01:30:43 | SUCCESS  | agents.drug_discovery_agent:run:132 | [DrugDiscoveryAgent] Complete
+2026-09-30 01:30:43 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] DrugDiscoveryAgent done | confidence=0.88 | pipeline_cost=$0.00000
+2026-09-30 01:30:43 | INFO     | agents.treatment_planning_agent:run:80 | [TreatmentPlanningAgent] Generating master treatment plan for TNBC-2026-014
+2026-09-30 01:32:38 | WARNING  | agents.base_agent:_parse_json_response:313 | [TreatmentPlanningAgent] JSON parse failed after all repair attempts; returning raw text
+2026-09-30 01:32:38 | INFO     | agents.base_agent:reflect:346 | [TreatmentPlanningAgent] Reflecting on initial output…
+2026-09-30 01:38:25 | INFO     | agents.base_agent:reflect:384 | [TreatmentPlanningAgent] Reflection score: 0.000
+2026-09-30 01:38:25 | INFO     | utils.core:print_live_summary:260 | [Tokens] TreatmentPlanningAgent         | in= 4,019 out=18,750 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-30 01:38:25 | SUCCESS  | agents.treatment_planning_agent:run:243 | [TreatmentPlanningAgent] Complete | confidence=N/A | human_review=True
+2026-09-30 01:38:25 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] TreatmentPlanningAgent done | confidence=0.87 | pipeline_cost=$0.00000
+2026-09-30 01:38:25 | INFO     | agents.citation_evidence_agent:run:76 | [CitationEvidenceAgent] Compiling evidence for TNBC-2026-014
+2026-09-30 01:39:22 | INFO     | utils.core:print_live_summary:260 | [Tokens] CitationEvidenceAgent          | in= 2,476 out= 7,381 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-30 01:39:22 | SUCCESS  | agents.citation_evidence_agent:run:160 | [CitationEvidenceAgent] Complete | citations=8
+2026-09-30 01:39:22 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] CitationEvidenceAgent done | confidence=0.95 | pipeline_cost=$0.00000
+2026-09-30 01:39:22 | INFO     | agents.reflection_agent:run:51 | [ReflectionAgent] Starting 3-round meta-reflection for TNBC-2026-014
+2026-09-30 01:39:22 | INFO     | agents.reflection_agent:run:56 | [ReflectionAgent] Round 1: individual agent critique
+2026-09-30 01:40:24 | INFO     | agents.reflection_agent:run:61 | [ReflectionAgent] Round 2: cross-agent consistency
+2026-09-30 01:40:47 | INFO     | agents.reflection_agent:run:66 | [ReflectionAgent] Round 3: safety and guideline validation
+2026-09-30 01:41:30 | INFO     | utils.core:print_live_summary:260 | [Tokens] ReflectionAgent                | in= 6,577 out= 6,886 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-30 01:41:30 | SUCCESS  | agents.reflection_agent:run:74 | [ReflectionAgent] Meta-reflection complete | quality_score=0.733
+2026-09-30 01:41:30 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] ReflectionAgent done | confidence=0.73 | pipeline_cost=$0.00000
+2026-09-30 01:41:30 | INFO     | report.report_generator:generate:65 | [ReportGenerator] Generating TNBC-RPT-TNBC-2026-014-20260930-014130
+2026-09-30 01:41:30 | SUCCESS  | report.report_generator:generate:89 | [ReportGenerator] Saved: outputs\TNBC-RPT-TNBC-2026-014-20260930-014130.md
+2026-09-30 01:41:30 | INFO     | utils.core:save_json:370 | [TokenTracker] Report saved: outputs\token_report_TNBC-2026-014.json

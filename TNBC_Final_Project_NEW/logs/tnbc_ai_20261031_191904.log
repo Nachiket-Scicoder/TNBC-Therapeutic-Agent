@@ -1,0 +1,21 @@
+2026-10-31 19:19:04 | INFO     | orchestrator.orchestrator:__init__:74 | Initialising TNBC Agentic AI v2 framework (model: nvidia/nemotron-3-super-120b-a12b:free)
+2026-10-31 19:19:04 | INFO     | agents.base_agent:__init__:78 | Agent 'ClinicalDataAgent' initialised [c150390d] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-10-31 19:19:04 | INFO     | agents.base_agent:__init__:78 | Agent 'GenomicsAgent' initialised [8d7f7b97] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-10-31 19:19:05 | INFO     | agents.base_agent:__init__:78 | Agent 'EpigenomicBiomarkerAgent' initialised [3096eaaf] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-10-31 19:19:05 | INFO     | agents.base_agent:__init__:78 | Agent 'LiteratureRAGAgent' initialised [9d151426] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-10-31 19:19:05 | INFO     | agents.base_agent:__init__:78 | Agent 'SurgicalPlanningAgent' initialised [0d512eec] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-10-31 19:19:05 | INFO     | agents.base_agent:__init__:78 | Agent 'RadiologyAgent' initialised [5465058b] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-10-31 19:19:05 | INFO     | agents.base_agent:__init__:78 | Agent 'DrugDiscoveryAgent' initialised [c0114be1] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-10-31 19:19:06 | INFO     | agents.base_agent:__init__:78 | Agent 'TreatmentPlanningAgent' initialised [889c037a] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-10-31 19:19:06 | INFO     | agents.base_agent:__init__:78 | Agent 'CitationEvidenceAgent' initialised [0f703eba] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-10-31 19:19:06 | INFO     | agents.base_agent:__init__:78 | Agent 'ReflectionAgent' initialised [50348c2f] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-10-31 19:19:06 | INFO     | orchestrator.orchestrator:__init__:94 | HITL disabled — autonomous mode
+2026-10-31 19:19:06 | INFO     | orchestrator.orchestrator:__init__:99 | Orchestrator ready. 10 agents initialised.
+2026-10-31 19:19:06 | INFO     | orchestrator.orchestrator:run:113 | Loading patient: data/random_patient_tnbc_2026_014.json
+2026-10-31 19:19:06 | INFO     | agents.clinical_data_agent:run:65 | [ClinicalDataAgent] Processing clinical data for TNBC-2026-014
+2026-10-31 19:19:10 | ERROR    | agents.base_agent:_call_llm:256 | [ClinicalDataAgent] LLM call failed: Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: nvidia/nemotron-3-super-120b-a12b', 'code': 404}, 'user_id': 'user_3CLN4j7sDFpnp1kcXd0rgWobhHW'}
+2026-10-31 19:19:12 | ERROR    | agents.base_agent:_call_llm:256 | [ClinicalDataAgent] LLM call failed: Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: nvidia/nemotron-3-super-120b-a12b', 'code': 404}, 'user_id': 'user_3CLN4j7sDFpnp1kcXd0rgWobhHW'}
+2026-10-31 19:19:15 | ERROR    | agents.base_agent:_call_llm:256 | [ClinicalDataAgent] LLM call failed: Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: nvidia/nemotron-3-super-120b-a12b', 'code': 404}, 'user_id': 'user_3CLN4j7sDFpnp1kcXd0rgWobhHW'}
+2026-10-31 19:19:19 | ERROR    | agents.base_agent:_call_llm:256 | [ClinicalDataAgent] LLM call failed: Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: nvidia/nemotron-3-super-120b-a12b', 'code': 404}, 'user_id': 'user_3CLN4j7sDFpnp1kcXd0rgWobhHW'}
+2026-10-31 19:19:28 | ERROR    | agents.base_agent:_call_llm:256 | [ClinicalDataAgent] LLM call failed: Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: nvidia/nemotron-3-super-120b-a12b', 'code': 404}, 'user_id': 'user_3CLN4j7sDFpnp1kcXd0rgWobhHW'}
+2026-10-31 19:19:45 | ERROR    | agents.base_agent:_call_llm:256 | [ClinicalDataAgent] LLM call failed: Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: nvidia/nemotron-3-super-120b-a12b', 'code': 404}, 'user_id': 'user_3CLN4j7sDFpnp1kcXd0rgWobhHW'}

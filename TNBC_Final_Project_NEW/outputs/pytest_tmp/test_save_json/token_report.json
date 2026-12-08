@@ -1,0 +1,46 @@
+{
+  "model": "nvidia/nemotron-3-super-120b-a12b:free",
+  "total_api_calls": 1,
+  "total_input_tokens": 500,
+  "total_output_tokens": 200,
+  "total_reasoning_tokens": 0,
+  "total_tokens": 700,
+  "total_cost_usd": 0.0012,
+  "pipeline_elapsed_sec": 0.0,
+  "pricing": {
+    "input_per_1k_usd": 0.0008,
+    "output_per_1k_usd": 0.004
+  },
+  "per_agent": [
+    {
+      "agent": "X",
+      "calls": 1,
+      "input_tokens": 500,
+      "output_tokens": 200,
+      "reasoning_tokens": 0,
+      "total_tokens": 700,
+      "cost_usd": 0.0012
+    }
+  ],
+  "all_calls": [
+    {
+      "call_id": "8167828d",
+      "agent": "X",
+      "type": "run",
+      "model": "m",
+      "tokens": {
+        "input": 500,
+        "output": 200,
+        "reasoning": 0,
+        "total": 700
+      },
+      "cost_usd": {
+        "input": 0.0004,
+        "output": 0.0008,
+        "total": 0.0012
+      },
+      "elapsed_sec": 0.8,
+      "timestamp": "2026-09-25T09:59:38.229548"
+    }
+  ]
+}

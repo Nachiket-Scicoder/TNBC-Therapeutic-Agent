@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900">
+  <defs>
+    <style>
+      .title{font:700 34px Arial;fill:#172033}.head{font:700 20px Arial;fill:#172033}
+      .cell{font:17px Arial;fill:#172033}.line{stroke:#D0D5DD;stroke-width:1}
+      .ok{fill:#D1FADF}.warn{fill:#FEF0C7}.bad{fill:#FEE4E2}
+    </style>
+  </defs>
+  <rect width="1500" height="900" fill="#FCFCFD"/>
+  <text x="750" y="52" text-anchor="middle" class="title">Patient-state fidelity audit</text>
+  <rect x="50" y="95" width="300" height="55" fill="#EAECF0"/>
+  <rect x="350" y="95" width="500" height="55" fill="#EAECF0"/>
+  <rect x="850" y="95" width="600" height="55" fill="#EAECF0"/>
+  <text x="70" y="130" class="head">Variable</text><text x="370" y="130" class="head">Synthetic source</text><text x="870" y="130" class="head">Generated report</text>
+
+  <g>
+    <rect x="50" y="150" width="1400" height="65" class="bad"/><text x="70" y="190" class="cell">TNBC subtype</text><text x="370" y="190" class="cell">Mesenchymal</text><text x="870" y="190" class="cell">BL1</text>
+    <rect x="50" y="215" width="1400" height="65" class="bad"/><text x="70" y="255" class="cell">BRCA1</text><text x="370" y="255" class="cell">c.68_69delAG</text><text x="870" y="255" class="cell">c.5266dupC</text>
+    <rect x="50" y="280" width="1400" height="65" class="bad"/><text x="70" y="320" class="cell">TP53</text><text x="370" y="320" class="cell">R273H</text><text x="870" y="320" class="cell">R248W</text>
+    <rect x="50" y="345" width="1400" height="65" class="warn"/><text x="70" y="385" class="cell">HRD score</text><text x="370" y="385" class="cell">31</text><text x="870" y="385" class="cell">31 and 42 in different sections</text>
+    <rect x="50" y="410" width="1400" height="65" class="warn"/><text x="70" y="450" class="cell">PD-L1 CPS</text><text x="370" y="450" class="cell">7</text><text x="870" y="450" class="cell">7 and 18 in different sections</text>
+    <rect x="50" y="475" width="1400" height="65" class="warn"/><text x="70" y="515" class="cell">Stromal TILs</text><text x="370" y="515" class="cell">18%</text><text x="870" y="515" class="cell">18% and 35%</text>
+    <rect x="50" y="540" width="1400" height="65" class="warn"/><text x="70" y="580" class="cell">Stage</text><text x="370" y="580" class="cell">IIIA</text><text x="870" y="580" class="cell">IIIA and IIB</text>
+    <rect x="50" y="605" width="1400" height="65" class="bad"/><text x="70" y="645" class="cell">Breast conservation</text><text x="370" y="645" class="cell">Not desired</text><text x="870" y="645" class="cell">Lumpectomy preferred</text>
+    <rect x="50" y="670" width="1400" height="65" class="bad"/><text x="70" y="710" class="cell">Multifocality</text><text x="370" y="710" class="cell">True</text><text x="870" y="710" class="cell">Not reconciled with lumpectomy preference</text>
+    <rect x="50" y="735" width="1400" height="65" class="ok"/><text x="70" y="775" class="cell">Age</text><text x="370" y="775" class="cell">57 years</text><text x="870" y="775" class="cell">57 years</text>
+  </g>
+  <line x1="350" y1="95" x2="350" y2="800" class="line"/><line x1="850" y1="95" x2="850" y2="800" class="line"/>
+  <text x="750" y="855" text-anchor="middle" class="cell">Green: preserved • Amber: internally inconsistent • Red: incorrect or preference-conflicting</text>
+</svg>

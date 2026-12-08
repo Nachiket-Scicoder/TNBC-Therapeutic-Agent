@@ -1,0 +1,75 @@
+2026-09-27 19:05:50 | INFO     | orchestrator.orchestrator:__init__:74 | Initialising TNBC Agentic AI v2 framework (model: nvidia/nemotron-3-super-120b-a12b:free)
+2026-09-27 19:05:50 | INFO     | agents.base_agent:__init__:77 | Agent 'ClinicalDataAgent' initialised [47820075] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-27 19:05:50 | INFO     | agents.base_agent:__init__:77 | Agent 'GenomicsAgent' initialised [3a0e0ec5] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-27 19:05:50 | INFO     | agents.base_agent:__init__:77 | Agent 'EpigenomicBiomarkerAgent' initialised [035e46ca] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-27 19:05:50 | INFO     | agents.base_agent:__init__:77 | Agent 'LiteratureRAGAgent' initialised [ded72c7b] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-27 19:05:51 | INFO     | agents.base_agent:__init__:77 | Agent 'SurgicalPlanningAgent' initialised [158aca93] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-27 19:05:51 | INFO     | agents.base_agent:__init__:77 | Agent 'RadiologyAgent' initialised [c01f06b9] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-27 19:05:51 | INFO     | agents.base_agent:__init__:77 | Agent 'DrugDiscoveryAgent' initialised [9399efd0] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-27 19:05:51 | INFO     | agents.base_agent:__init__:77 | Agent 'TreatmentPlanningAgent' initialised [caa9cf48] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-27 19:05:51 | INFO     | agents.base_agent:__init__:77 | Agent 'CitationEvidenceAgent' initialised [5164c761] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-27 19:05:52 | INFO     | agents.base_agent:__init__:77 | Agent 'ReflectionAgent' initialised [a317c81c] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-27 19:05:52 | INFO     | orchestrator.orchestrator:__init__:94 | HITL disabled — autonomous mode
+2026-09-27 19:05:52 | INFO     | orchestrator.orchestrator:__init__:99 | Orchestrator ready. 10 agents initialised.
+2026-09-27 19:05:52 | INFO     | orchestrator.orchestrator:run:113 | Loading patient: data/random_patient_tnbc_2026_014.json
+2026-09-27 19:05:52 | INFO     | agents.clinical_data_agent:run:65 | [ClinicalDataAgent] Processing clinical data for TNBC-2026-014
+2026-09-27 19:05:54 | WARNING  | agents.base_agent:_call_llm:201 | [ClinicalDataAgent] JSON response mode failed; retrying without it: OpenRouter response did not include choices. Response payload: {"id": "gen-1790516153-6Tfw7hwmbGiqHLrDVW1X", "choices": null, "created": null, "model": null, "object": null, "service_tier": null, "system_fingerprint": null, "usage": null, "error": {"message": "Upstream error from Nvidia: Service temporarily overloaded", "code": 503, "metadata": {"error_type": "provider_overloaded"}}}
+2026-09-27 19:06:34 | INFO     | agents.base_agent:reflect:304 | [ClinicalDataAgent] Reflecting on initial output…
+2026-09-27 19:07:22 | INFO     | agents.base_agent:reflect:342 | [ClinicalDataAgent] Reflection score: 0.58
+2026-09-27 19:07:22 | INFO     | utils.core:print_live_summary:260 | [Tokens] ClinicalDataAgent              | in= 2,808 out= 8,811 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-27 19:07:22 | SUCCESS  | agents.clinical_data_agent:run:152 | [ClinicalDataAgent] Complete | subtype=Likely mesenchymal‑stem‑like (MSL) or basal‑like 2 (BL2) subtype; definitive classification requires RNA‑based subtyping per Lehmann 2016. | risk=High
+2026-09-27 19:07:22 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] ClinicalDataAgent done | confidence=0.85 | pipeline_cost=$0.00000
+2026-09-27 19:07:22 | INFO     | agents.genomics_agent:run:71 | [GenomicsAgent] Analysing genomics for TNBC-2026-014
+2026-09-27 19:08:15 | INFO     | agents.base_agent:reflect:304 | [GenomicsAgent] Reflecting on initial output…
+2026-09-27 19:08:15 | WARNING  | agents.base_agent:_call_llm:201 | [GenomicsAgent] JSON response mode failed; retrying without it: OpenRouter response did not include choices. Response payload: {"id": "gen-1790516295-58E9Wfv4ZJx0cStJgDyo", "choices": null, "created": null, "model": null, "object": null, "service_tier": null, "system_fingerprint": null, "usage": null, "error": {"message": "Upstream error from Nvidia: Service temporarily overloaded", "code": 503, "metadata": {"error_type": "provider_overloaded"}}}
+2026-09-27 19:12:45 | INFO     | agents.base_agent:reflect:342 | [GenomicsAgent] Reflection score: 0.62
+2026-09-27 19:12:45 | INFO     | utils.core:print_live_summary:260 | [Tokens] GenomicsAgent                  | in= 2,684 out= 8,528 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-27 19:12:45 | SUCCESS  | agents.genomics_agent:run:172 | [GenomicsAgent] Complete | actionable=1 | targets=4
+2026-09-27 19:12:45 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] GenomicsAgent done | confidence=0.90 | pipeline_cost=$0.00000
+2026-09-27 19:12:45 | INFO     | agents.epigenomic_biomarker_agent:run:299 | [EpigenomicBiomarkerAgent] Analysing epigenomic biomarkers for TNBC-2026-014
+2026-09-27 19:14:09 | WARNING  | agents.base_agent:_parse_json_response:271 | [EpigenomicBiomarkerAgent] JSON parse error: Expecting property name enclosed in double quotes: line 2 column 1 (char 2)
+2026-09-27 19:14:09 | INFO     | agents.base_agent:reflect:304 | [EpigenomicBiomarkerAgent] Reflecting on initial output…
+2026-09-27 19:15:03 | INFO     | agents.base_agent:reflect:342 | [EpigenomicBiomarkerAgent] Reflection score: 0.34
+2026-09-27 19:15:03 | INFO     | utils.core:print_live_summary:260 | [Tokens] EpigenomicBiomarkerAgent       | in=11,317 out=11,063 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-27 19:15:03 | SUCCESS  | agents.epigenomic_biomarker_agent:run:642 | [EpigenomicBiomarkerAgent] Complete | confidence=N/A | pathways=2
+2026-09-27 19:15:03 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] EpigenomicBiomarkerAgent done | confidence=0.88 | pipeline_cost=$0.00000
+2026-09-27 19:15:03 | INFO     | agents.literature_rag_agent:run:130 | [LiteratureRAGAgent] Retrieving literature for TNBC-2026-014
+2026-09-27 19:15:37 | INFO     | agents.base_agent:reflect:304 | [LiteratureRAGAgent] Reflecting on initial output…
+2026-09-27 19:16:28 | INFO     | agents.base_agent:reflect:342 | [LiteratureRAGAgent] Reflection score: 0.78
+2026-09-27 19:16:28 | INFO     | utils.core:print_live_summary:260 | [Tokens] LiteratureRAGAgent             | in= 4,461 out= 8,063 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-27 19:16:28 | SUCCESS  | agents.literature_rag_agent:run:234 | [LiteratureRAGAgent] Complete | trials=4
+2026-09-27 19:16:28 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] LiteratureRAGAgent done | confidence=0.88 | pipeline_cost=$0.00000
+2026-09-27 19:16:28 | INFO     | agents.surgical_planning_agent:run:53 | [SurgicalPlanningAgent] Planning surgery for TNBC-2026-014
+2026-09-27 19:17:50 | INFO     | utils.core:print_live_summary:260 | [Tokens] SurgicalPlanningAgent          | in= 1,038 out= 2,132 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-27 19:17:50 | SUCCESS  | agents.surgical_planning_agent:run:130 | [SurgicalPlanningAgent] Complete | surgery=Right nipple-sparing mastectomy with immediate reconstruction, sentinel lymph node biopsy (SLNB) per ACOSOG Z1071 protocol, and discussion of contralateral prophylactic mastectomy due to BRCA1 germline mutation.
+2026-09-27 19:17:50 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] SurgicalPlanningAgent done | confidence=0.92 | pipeline_cost=$0.00000
+2026-09-27 19:17:50 | INFO     | agents.radiology_agent:run:55 | [RadiologyAgent] Planning radiation therapy for TNBC-2026-014
+2026-09-27 19:18:14 | INFO     | utils.core:print_live_summary:260 | [Tokens] RadiologyAgent                 | in= 1,418 out= 1,984 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-27 19:18:14 | SUCCESS  | agents.radiology_agent:run:130 | [RadiologyAgent] Complete
+2026-09-27 19:18:14 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] RadiologyAgent done | confidence=0.95 | pipeline_cost=$0.00000
+2026-09-27 19:18:14 | INFO     | agents.drug_discovery_agent:run:67 | [DrugDiscoveryAgent] Querying drug landscape for TNBC-2026-014
+2026-09-27 19:18:51 | INFO     | utils.core:print_live_summary:260 | [Tokens] DrugDiscoveryAgent             | in= 2,289 out= 3,610 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-27 19:18:51 | SUCCESS  | agents.drug_discovery_agent:run:132 | [DrugDiscoveryAgent] Complete
+2026-09-27 19:18:51 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] DrugDiscoveryAgent done | confidence=0.88 | pipeline_cost=$0.00000
+2026-09-27 19:18:51 | INFO     | agents.treatment_planning_agent:run:80 | [TreatmentPlanningAgent] Generating master treatment plan for TNBC-2026-014
+2026-09-27 19:19:20 | INFO     | agents.base_agent:reflect:304 | [TreatmentPlanningAgent] Reflecting on initial output…
+2026-09-27 19:20:02 | INFO     | agents.base_agent:reflect:342 | [TreatmentPlanningAgent] Reflection score: 0.72
+2026-09-27 19:20:02 | INFO     | utils.core:print_live_summary:260 | [Tokens] TreatmentPlanningAgent         | in= 4,531 out= 7,032 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-27 19:20:02 | SUCCESS  | agents.treatment_planning_agent:run:243 | [TreatmentPlanningAgent] Complete | confidence=N/A | human_review=True
+2026-09-27 19:20:02 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] TreatmentPlanningAgent done | confidence=0.87 | pipeline_cost=$0.00000
+2026-09-27 19:20:02 | INFO     | agents.citation_evidence_agent:run:76 | [CitationEvidenceAgent] Compiling evidence for TNBC-2026-014
+2026-09-27 19:20:56 | WARNING  | agents.base_agent:_parse_json_response:271 | [CitationEvidenceAgent] JSON parse error: Expecting property name enclosed in double quotes: line 2 column 1 (char 2)
+2026-09-27 19:20:56 | INFO     | utils.core:print_live_summary:260 | [Tokens] CitationEvidenceAgent          | in= 2,473 out= 4,096 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-27 19:20:56 | SUCCESS  | agents.citation_evidence_agent:run:160 | [CitationEvidenceAgent] Complete | citations=N/A
+2026-09-27 19:20:56 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] CitationEvidenceAgent done | confidence=0.95 | pipeline_cost=$0.00000
+2026-09-27 19:20:56 | INFO     | agents.reflection_agent:run:51 | [ReflectionAgent] Starting 3-round meta-reflection for TNBC-2026-014
+2026-09-27 19:20:56 | INFO     | agents.reflection_agent:run:56 | [ReflectionAgent] Round 1: individual agent critique
+2026-09-27 19:20:56 | WARNING  | agents.base_agent:_call_llm:201 | [ReflectionAgent] JSON response mode failed; retrying without it: OpenRouter response did not include choices. Response payload: {"id": "gen-1790517056-LWro6gt7iBur2QxFc6v8", "choices": null, "created": null, "model": null, "object": null, "service_tier": null, "system_fingerprint": null, "usage": null, "error": {"message": "Upstream error from Nvidia: Service temporarily overloaded", "code": 503, "metadata": {"error_type": "provider_overloaded"}}}
+2026-09-27 19:21:17 | INFO     | agents.reflection_agent:run:61 | [ReflectionAgent] Round 2: cross-agent consistency
+2026-09-27 19:21:39 | INFO     | agents.reflection_agent:run:66 | [ReflectionAgent] Round 3: safety and guideline validation
+2026-09-27 19:21:59 | INFO     | utils.core:print_live_summary:260 | [Tokens] ReflectionAgent                | in= 7,075 out= 7,215 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-27 19:21:59 | SUCCESS  | agents.reflection_agent:run:74 | [ReflectionAgent] Meta-reflection complete | quality_score=0.82
+2026-09-27 19:21:59 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] ReflectionAgent done | confidence=0.82 | pipeline_cost=$0.00000
+2026-09-27 19:21:59 | INFO     | report.report_generator:generate:65 | [ReportGenerator] Generating TNBC-RPT-TNBC-2026-014-20260927-192159
+2026-09-27 19:21:59 | SUCCESS  | report.report_generator:generate:89 | [ReportGenerator] Saved: outputs\TNBC-RPT-TNBC-2026-014-20260927-192159.md
+2026-09-27 19:21:59 | INFO     | utils.core:save_json:370 | [TokenTracker] Report saved: outputs\token_report_TNBC-2026-014.json

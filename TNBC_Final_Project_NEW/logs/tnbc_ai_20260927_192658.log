@@ -1,0 +1,76 @@
+2026-09-27 19:26:58 | INFO     | orchestrator.orchestrator:__init__:74 | Initialising TNBC Agentic AI v2 framework (model: nvidia/nemotron-3-super-120b-a12b:free)
+2026-09-27 19:26:58 | INFO     | agents.base_agent:__init__:77 | Agent 'ClinicalDataAgent' initialised [7999a925] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-27 19:26:58 | INFO     | agents.base_agent:__init__:77 | Agent 'GenomicsAgent' initialised [ff418d99] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-27 19:26:58 | INFO     | agents.base_agent:__init__:77 | Agent 'EpigenomicBiomarkerAgent' initialised [c0a08797] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-27 19:26:59 | INFO     | agents.base_agent:__init__:77 | Agent 'LiteratureRAGAgent' initialised [64cae577] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-27 19:26:59 | INFO     | agents.base_agent:__init__:77 | Agent 'SurgicalPlanningAgent' initialised [3f84e352] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-27 19:26:59 | INFO     | agents.base_agent:__init__:77 | Agent 'RadiologyAgent' initialised [462c85ad] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-27 19:26:59 | INFO     | agents.base_agent:__init__:77 | Agent 'DrugDiscoveryAgent' initialised [5b268249] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-27 19:26:59 | INFO     | agents.base_agent:__init__:77 | Agent 'TreatmentPlanningAgent' initialised [abea3da0] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-27 19:27:00 | INFO     | agents.base_agent:__init__:77 | Agent 'CitationEvidenceAgent' initialised [2bb195df] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-27 19:27:00 | INFO     | agents.base_agent:__init__:77 | Agent 'ReflectionAgent' initialised [22b8c8fb] | model=nvidia/nemotron-3-super-120b-a12b:free
+2026-09-27 19:27:00 | INFO     | orchestrator.orchestrator:__init__:94 | HITL disabled — autonomous mode
+2026-09-27 19:27:00 | INFO     | orchestrator.orchestrator:__init__:99 | Orchestrator ready. 10 agents initialised.
+2026-09-27 19:27:00 | INFO     | orchestrator.orchestrator:run:113 | Loading patient: data/random_patient_tnbc_2026_014.json
+2026-09-27 19:27:00 | INFO     | agents.clinical_data_agent:run:65 | [ClinicalDataAgent] Processing clinical data for TNBC-2026-014
+2026-09-27 19:27:02 | WARNING  | agents.base_agent:_call_llm:202 | [ClinicalDataAgent] JSON response mode failed; retrying without it: OpenRouter response did not include choices. Response payload: {"id": "gen-1790517421-NZX61WGMUjkwv9r4nhms", "choices": null, "created": null, "model": null, "object": null, "service_tier": null, "system_fingerprint": null, "usage": null, "error": {"message": "Upstream error from Nvidia: Service temporarily overloaded", "code": 503, "metadata": {"error_type": "provider_overloaded"}}}
+2026-09-27 19:27:58 | INFO     | agents.base_agent:reflect:305 | [ClinicalDataAgent] Reflecting on initial output…
+2026-09-27 19:29:34 | INFO     | agents.base_agent:reflect:343 | [ClinicalDataAgent] Reflection score: 0.580
+2026-09-27 19:29:34 | INFO     | utils.core:print_live_summary:260 | [Tokens] ClinicalDataAgent              | in= 2,831 out= 7,413 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-27 19:29:34 | SUCCESS  | agents.clinical_data_agent:run:152 | [ClinicalDataAgent] Complete | subtype=BL1 (Basal-like 1) | risk=High
+2026-09-27 19:29:34 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] ClinicalDataAgent done | confidence=0.85 | pipeline_cost=$0.00000
+2026-09-27 19:29:34 | INFO     | agents.genomics_agent:run:71 | [GenomicsAgent] Analysing genomics for TNBC-2026-014
+2026-09-27 19:29:35 | WARNING  | agents.base_agent:_call_llm:202 | [GenomicsAgent] JSON response mode failed; retrying without it: OpenRouter response did not include choices. Response payload: {"id": "gen-1790517575-V7I7QZi3rKdWVQv5xdnz", "choices": null, "created": null, "model": null, "object": null, "service_tier": null, "system_fingerprint": null, "usage": null, "error": {"message": "Upstream error from Nvidia: Service temporarily overloaded", "code": 503, "metadata": {"error_type": "provider_overloaded"}}}
+2026-09-27 19:30:31 | INFO     | agents.base_agent:reflect:305 | [GenomicsAgent] Reflecting on initial output…
+2026-09-27 19:30:32 | WARNING  | agents.base_agent:_call_llm:202 | [GenomicsAgent] JSON response mode failed; retrying without it: OpenRouter response did not include choices. Response payload: {"id": "gen-1790517631-XijaQy33KAkfnRPhguFb", "choices": null, "created": null, "model": null, "object": null, "service_tier": null, "system_fingerprint": null, "usage": null, "error": {"message": "Upstream error from Nvidia: Service temporarily overloaded", "code": 503, "metadata": {"error_type": "provider_overloaded"}}}
+2026-09-27 19:31:08 | INFO     | agents.base_agent:reflect:343 | [GenomicsAgent] Reflection score: 0.520
+2026-09-27 19:31:08 | INFO     | utils.core:print_live_summary:260 | [Tokens] GenomicsAgent                  | in= 2,615 out= 7,514 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-27 19:31:08 | SUCCESS  | agents.genomics_agent:run:172 | [GenomicsAgent] Complete | actionable=2 | targets=3
+2026-09-27 19:31:08 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] GenomicsAgent done | confidence=0.90 | pipeline_cost=$0.00000
+2026-09-27 19:31:08 | INFO     | agents.epigenomic_biomarker_agent:run:299 | [EpigenomicBiomarkerAgent] Analysing epigenomic biomarkers for TNBC-2026-014
+2026-09-27 19:31:53 | WARNING  | agents.base_agent:_parse_json_response:272 | [EpigenomicBiomarkerAgent] JSON parse error: Expecting property name enclosed in double quotes: line 2 column 1 (char 2)
+2026-09-27 19:31:53 | INFO     | agents.base_agent:reflect:305 | [EpigenomicBiomarkerAgent] Reflecting on initial output…
+2026-09-27 19:34:31 | INFO     | agents.base_agent:reflect:343 | [EpigenomicBiomarkerAgent] Reflection score: 0.520
+2026-09-27 19:34:31 | INFO     | utils.core:print_live_summary:260 | [Tokens] EpigenomicBiomarkerAgent       | in=11,296 out= 9,825 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-27 19:34:31 | SUCCESS  | agents.epigenomic_biomarker_agent:run:642 | [EpigenomicBiomarkerAgent] Complete | confidence=N/A | pathways=2
+2026-09-27 19:34:31 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] EpigenomicBiomarkerAgent done | confidence=0.88 | pipeline_cost=$0.00000
+2026-09-27 19:34:31 | INFO     | agents.literature_rag_agent:run:130 | [LiteratureRAGAgent] Retrieving literature for TNBC-2026-014
+2026-09-27 19:35:12 | INFO     | agents.base_agent:reflect:305 | [LiteratureRAGAgent] Reflecting on initial output…
+2026-09-27 19:35:57 | INFO     | agents.base_agent:reflect:343 | [LiteratureRAGAgent] Reflection score: 0.620
+2026-09-27 19:35:57 | INFO     | utils.core:print_live_summary:260 | [Tokens] LiteratureRAGAgent             | in= 4,469 out= 8,515 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-27 19:35:57 | SUCCESS  | agents.literature_rag_agent:run:234 | [LiteratureRAGAgent] Complete | trials=9
+2026-09-27 19:35:57 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] LiteratureRAGAgent done | confidence=0.88 | pipeline_cost=$0.00000
+2026-09-27 19:35:57 | INFO     | agents.surgical_planning_agent:run:53 | [SurgicalPlanningAgent] Planning surgery for TNBC-2026-014
+2026-09-27 19:35:58 | WARNING  | agents.base_agent:_call_llm:202 | [SurgicalPlanningAgent] JSON response mode failed; retrying without it: OpenRouter response did not include choices. Response payload: {"id": "gen-1790517958-wuZQmzbEkx7l59Qn4YiZ", "choices": null, "created": null, "model": null, "object": null, "service_tier": null, "system_fingerprint": null, "usage": null, "error": {"message": "Upstream error from Nvidia: Service temporarily overloaded", "code": 503, "metadata": {"error_type": "provider_overloaded"}}}
+2026-09-27 19:36:16 | INFO     | utils.core:print_live_summary:260 | [Tokens] SurgicalPlanningAgent          | in= 1,038 out= 1,858 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-27 19:36:16 | SUCCESS  | agents.surgical_planning_agent:run:130 | [SurgicalPlanningAgent] Complete | surgery=Skin-sparing simple mastectomy with immediate tissue expander/implant reconstruction and sentinel lymph node biopsy (SLNB) post-neoadjuvant chemotherapy; consider contralateral prophylactic mastectomy (CPM) given BRCA1 germline mutation.
+2026-09-27 19:36:16 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] SurgicalPlanningAgent done | confidence=0.88 | pipeline_cost=$0.00000
+2026-09-27 19:36:16 | INFO     | agents.radiology_agent:run:55 | [RadiologyAgent] Planning radiation therapy for TNBC-2026-014
+2026-09-27 19:36:43 | INFO     | utils.core:print_live_summary:260 | [Tokens] RadiologyAgent                 | in= 1,415 out= 2,690 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-27 19:36:44 | SUCCESS  | agents.radiology_agent:run:130 | [RadiologyAgent] Complete
+2026-09-27 19:36:44 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] RadiologyAgent done | confidence=0.95 | pipeline_cost=$0.00000
+2026-09-27 19:36:44 | INFO     | agents.drug_discovery_agent:run:67 | [DrugDiscoveryAgent] Querying drug landscape for TNBC-2026-014
+2026-09-27 19:37:20 | INFO     | utils.core:print_live_summary:260 | [Tokens] DrugDiscoveryAgent             | in= 2,333 out= 3,153 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-27 19:37:20 | SUCCESS  | agents.drug_discovery_agent:run:132 | [DrugDiscoveryAgent] Complete
+2026-09-27 19:37:20 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] DrugDiscoveryAgent done | confidence=0.88 | pipeline_cost=$0.00000
+2026-09-27 19:37:20 | INFO     | agents.treatment_planning_agent:run:80 | [TreatmentPlanningAgent] Generating master treatment plan for TNBC-2026-014
+2026-09-27 19:37:53 | INFO     | agents.base_agent:reflect:305 | [TreatmentPlanningAgent] Reflecting on initial output…
+2026-09-27 19:38:35 | INFO     | agents.base_agent:reflect:343 | [TreatmentPlanningAgent] Reflection score: 0.680
+2026-09-27 19:38:35 | INFO     | utils.core:print_live_summary:260 | [Tokens] TreatmentPlanningAgent         | in= 4,619 out= 6,954 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-27 19:38:35 | SUCCESS  | agents.treatment_planning_agent:run:243 | [TreatmentPlanningAgent] Complete | confidence=N/A | human_review=True
+2026-09-27 19:38:35 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] TreatmentPlanningAgent done | confidence=0.87 | pipeline_cost=$0.00000
+2026-09-27 19:38:35 | INFO     | agents.citation_evidence_agent:run:76 | [CitationEvidenceAgent] Compiling evidence for TNBC-2026-014
+2026-09-27 19:39:17 | WARNING  | agents.base_agent:_parse_json_response:272 | [CitationEvidenceAgent] JSON parse error: Expecting ',' delimiter: line 47 column 6 (char 1976)
+2026-09-27 19:39:17 | INFO     | utils.core:print_live_summary:260 | [Tokens] CitationEvidenceAgent          | in= 2,501 out= 4,096 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-27 19:39:17 | SUCCESS  | agents.citation_evidence_agent:run:160 | [CitationEvidenceAgent] Complete | citations=N/A
+2026-09-27 19:39:17 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] CitationEvidenceAgent done | confidence=0.95 | pipeline_cost=$0.00000
+2026-09-27 19:39:17 | INFO     | agents.reflection_agent:run:51 | [ReflectionAgent] Starting 3-round meta-reflection for TNBC-2026-014
+2026-09-27 19:39:17 | INFO     | agents.reflection_agent:run:56 | [ReflectionAgent] Round 1: individual agent critique
+2026-09-27 19:39:43 | INFO     | agents.reflection_agent:run:61 | [ReflectionAgent] Round 2: cross-agent consistency
+2026-09-27 19:39:58 | INFO     | agents.reflection_agent:run:66 | [ReflectionAgent] Round 3: safety and guideline validation
+2026-09-27 19:40:39 | INFO     | utils.core:print_live_summary:260 | [Tokens] ReflectionAgent                | in= 7,166 out= 9,223 reason=     0 | cost=$0.00000 | pipeline_total=$0.00000
+2026-09-27 19:40:39 | SUCCESS  | agents.reflection_agent:run:74 | [ReflectionAgent] Meta-reflection complete | quality_score=0.845
+2026-09-27 19:40:39 | SUCCESS  | orchestrator.orchestrator:_run_agent:221 | [Orchestrator] ReflectionAgent done | confidence=0.84 | pipeline_cost=$0.00000
+2026-09-27 19:40:39 | INFO     | report.report_generator:generate:65 | [ReportGenerator] Generating TNBC-RPT-TNBC-2026-014-20260927-194039
+2026-09-27 19:40:39 | SUCCESS  | report.report_generator:generate:89 | [ReportGenerator] Saved: outputs\TNBC-RPT-TNBC-2026-014-20260927-194039.md
+2026-09-27 19:40:39 | INFO     | utils.core:save_json:370 | [TokenTracker] Report saved: outputs\token_report_TNBC-2026-014.json

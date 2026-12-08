@@ -1,0 +1,359 @@
+{
+  "patient_id": "TNBC-2025-001",
+  "demographics": {
+    "age": 42,
+    "sex": "Female",
+    "ethnicity": "African American",
+    "performance_status": "ECOG 1",
+    "menopausal_status": "Pre-menopausal"
+  },
+  "diagnosis": {
+    "primary_diagnosis": "Triple Negative Breast Cancer",
+    "histology": "Invasive Ductal Carcinoma, Grade 3",
+    "stage": "IIB",
+    "tnm_staging": { "T": "T2", "N": "N1", "M": "M0" },
+    "tumor_size_cm": 3.2,
+    "lymph_node_status": "1-3 positive axillary nodes",
+    "laterality": "Left breast",
+    "multifocal": false
+  },
+  "receptor_status": {
+    "ER": "Negative (0%)",
+    "PR": "Negative (0%)",
+    "HER2": "Negative (IHC 1+, FISH not amplified)",
+    "Ki67": "85%",
+    "PD_L1_CPS": 18,
+    "AR": "Negative"
+  },
+  "genomics": {
+    "BRCA1": "Pathogenic variant (c.5266dupC, p.Gln1756fs)",
+    "BRCA2": "Wild-type",
+    "TP53": "Somatic mutation (R248W)",
+    "PIK3CA": "Wild-type",
+    "PTEN": "Loss of expression",
+    "RB1": "Wild-type",
+    "PALB2": "Wild-type",
+    "ATM": "Wild-type",
+    "tumor_mutational_burden": "High (18.4 mut/Mb)",
+    "microsatellite_status": "MSS",
+    "homologous_recombination_deficiency": "Positive (HRD score: 42)",
+    "TNBC_subtype": "BL1 (Basal-like 1)"
+  },
+  "high_penetrance_genes": {
+    "panel": "Comprehensive hereditary cancer panel (47 genes, next-generation sequencing, CLIA-certified)",
+    "BRCA1": {
+      "status": "Pathogenic germline (c.5266dupC, p.Gln1756fs)",
+      "zygosity": "Heterozygous",
+      "inheritance": "Autosomal dominant",
+      "penetrance": "High — lifetime breast cancer risk 65-80%; ovarian cancer risk 39-46%",
+      "variant_type": "Frameshift insertion — truncates BRCT domain",
+      "clinical_significance": "Pathogenic (ClinVar 5-star; OncoKB Oncogenic Level 1)",
+      "associated_syndromes": ["Hereditary Breast and Ovarian Cancer (HBOC)", "Fanconi Anemia (biallelic)"],
+      "therapeutic_implications": {
+        "approved": ["Olaparib 300mg BID (OlympiAD, OlympiA) — FDA approved", "Talazoparib 1mg/day (EMBRACA) — FDA approved", "Carboplatin — enhanced benefit (HRD score 42+)"],
+        "investigational": ["Rucaparib (Phase II TNBC data)", "Niraparib + pembrolizumab (TOPACIO)", "Veliparib (BRIGHTNESS trial)"]
+      },
+      "cascade_testing_recommendation": "MANDATORY — first-degree relatives carry 50% inheritance risk; refer all to genetic counselling",
+      "risk_reducing_surgery_discussion": "Bilateral prophylactic mastectomy (reduces risk >95%); risk-reducing salpingo-oophorectomy after family completion"
+    },
+    "PALB2": {
+      "status": "Wild-type",
+      "penetrance_note": "If mutated: moderate-high penetrance (33-58% lifetime BC risk); PARP inhibitor sensitivity reported"
+    },
+    "ATM": {
+      "status": "Wild-type",
+      "penetrance_note": "If heterozygous pathogenic: moderate penetrance (~20-30% BC risk); ATM inhibitors (AZD1390) in clinical trials"
+    },
+    "CHEK2": {
+      "status": "Wild-type",
+      "penetrance_note": "CHEK2 c.1100delC (moderate penetrance, ~20% BC risk) screened and excluded"
+    },
+    "RAD51C": {
+      "status": "Variant of Uncertain Significance (c.404G>A, p.Arg135His)",
+      "zygosity": "Heterozygous",
+      "penetrance": "Moderate-high if pathogenic — associated with ovarian cancer and BRCA2-like HR deficiency",
+      "clinical_significance": "VUS — SB1 (strength of benign evidence 1) + PS3 (functional studies showing reduced HR activity)",
+      "therapeutic_implication": "If reclassified pathogenic: PARP inhibitor eligibility; currently insufficient for FDA-approved PARP inhibitor use",
+      "action": "Submit to ClinVar expert panel; order functional RAD51C HR assay; repeat classification in 24 months"
+    },
+    "RAD51D": { "status": "Wild-type" },
+    "NBN": { "status": "Wild-type", "note": "Nijmegen Breakage Syndrome gene — screened" },
+    "BARD1": { "status": "Wild-type", "note": "BRCA1-associated RING domain protein — screened" },
+    "BRIP1": { "status": "Wild-type", "note": "Fanconi Anemia group J gene — screened" },
+    "STK11": { "status": "Wild-type", "note": "Peutz-Jeghers syndrome — excluded" },
+    "PTEN_germline": {
+      "status": "Wild-type germline (somatic PTEN loss only in tumour)",
+      "note": "Cowden syndrome (PTEN Hamartoma Tumour Syndrome) excluded — PTEN protein loss is tumour-specific, not germline"
+    },
+    "CDH1": { "status": "Wild-type", "note": "Hereditary diffuse gastric cancer — excluded" },
+    "TP53_germline": {
+      "status": "Wild-type germline (R248W is tumour-only somatic mutation)",
+      "note": "Li-Fraumeni syndrome excluded — germline TP53 sequencing normal"
+    },
+    "MLH1": { "status": "Wild-type" },
+    "MSH2": { "status": "Wild-type" },
+    "MSH6": { "status": "Wild-type" },
+    "PMS2": { "status": "Wild-type" },
+    "EPCAM": { "status": "Wild-type", "note": "Lynch syndrome panel complete — excluded" },
+    "overall_hereditary_cancer_risk_summary": "Confirmed HBOC syndrome due to BRCA1 pathogenic germline variant. RAD51C VUS requires ongoing monitoring. All other high-penetrance hereditary cancer genes negative. Genetic counselling and cascade family testing are mandatory clinical actions before initiating systemic treatment."
+  },
+  "mirna_profile": {
+    "platform": "miRNA-seq (Illumina NextSeq 550, >10M reads per sample)",
+    "reference": "miRBase v22 (hsa-miR IDs)",
+    "comparison": "Tumour vs adjacent normal breast tissue",
+    "analysis_method": "DESeq2; |log2FC| > 1.5; FDR < 0.05",
+    "upregulated_oncomiRs": [
+      {
+        "mirna_id": "hsa-miR-21-5p",
+        "alias": "miR-21",
+        "log2fc": 4.2,
+        "fdr": "1.2e-12",
+        "target_genes_suppressed": ["PTEN", "PDCD4", "RECK", "TGFBR2", "SPRY1"],
+        "mechanism": "Suppresses PTEN and apoptosis regulators; activates PI3K/AKT, drives EMT and invasion",
+        "tnbc_relevance": "Consistently upregulated in >80% TNBC; higher expression correlates with LN metastasis and poor OS; functionally compounds somatic PTEN loss via post-transcriptional suppression of any residual PTEN mRNA",
+        "therapeutic_implication": "Validates PI3K/AKT pathway as maximally active (PTEN protein loss + miR-21-mediated PTEN mRNA suppression = dual PTEN inactivation); supports AKT inhibitor (ipatasertib) trial consideration; anti-miR-21 (RG-012) in clinical development",
+        "evidence_pmids": ["19557162", "23372048", "31127861"]
+      },
+      {
+        "mirna_id": "hsa-miR-155-5p",
+        "alias": "miR-155",
+        "log2fc": 3.1,
+        "fdr": "4.5e-9",
+        "target_genes_suppressed": ["SHIP1", "SOCS1", "FOXO3a", "RHOA", "TP53INP1"],
+        "mechanism": "Promotes NF-kB inflammatory signalling; inhibits apoptosis; drives chemo-resistance; upregulates PD-L1 expression",
+        "tnbc_relevance": "Overexpressed in BL1 subtype; associated with high-grade features; miR-155 elevated expression correlates with PD-L1 upregulation — mechanistic basis for ICI sensitivity",
+        "therapeutic_implication": "High miR-155 correlates with PD-L1 elevation and immunotherapy responsiveness — directly supports pembrolizumab use (KEYNOTE-522). High miR-155 also associated with reduced paclitaxel sensitivity — monitor taxane response.",
+        "evidence_pmids": ["22383898", "27609840"]
+      },
+      {
+        "mirna_id": "hsa-miR-10b-5p",
+        "alias": "miR-10b",
+        "log2fc": 2.8,
+        "fdr": "2.1e-7",
+        "target_genes_suppressed": ["HOXD10", "KLF4", "CADM1"],
+        "mechanism": "Suppresses HOXD10 (metastasis suppressor); activates RhoC and Rac1; master regulator of invasion and metastasis",
+        "tnbc_relevance": "miR-10b expression correlates with N1 nodal disease (present in our patient); serum miR-10b is a candidate liquid biopsy biomarker for metastatic TNBC",
+        "therapeutic_implication": "High miR-10b = high metastatic potential; reinforces need for aggressive systemic treatment; anti-miR-10b nanoparticles (MRX34 siRNA) in preclinical TNBC investigation",
+        "evidence_pmids": ["18794884", "29455137"]
+      },
+      {
+        "mirna_id": "hsa-miR-182-5p",
+        "alias": "miR-182",
+        "log2fc": 2.4,
+        "fdr": "3.8e-6",
+        "target_genes_suppressed": ["FOXO3a", "BRCA1 (3'UTR)", "MITF"],
+        "mechanism": "Suppresses BRCA1 mRNA via 3'UTR binding — creates 'epigenetic BRCAness' even in BRCA1-intact cells; in our patient compounds the coding mutation",
+        "tnbc_relevance": "miR-182 overexpression in BRCA1-mutated tumours further compounds HR deficiency; correlates with high HRD scores (our patient: 42)",
+        "therapeutic_implication": "Compounds BRCA1 loss → validates PARP inhibitor + carboplatin strategy; miR-182 may be a predictive biomarker for PARP inhibitor response",
+        "evidence_pmids": ["23236409", "31284374"]
+      },
+      {
+        "mirna_id": "hsa-miR-221-3p",
+        "alias": "miR-221",
+        "log2fc": 1.9,
+        "fdr": "8.3e-5",
+        "target_genes_suppressed": ["CDKN1B (p27Kip1)", "CDKN1C (p57Kip2)", "ESR1 (ERalpha)"],
+        "mechanism": "Suppresses CDK inhibitors p27/p57 → cell cycle deregulation; suppresses ERalpha contributing to ER-negative phenotype; promotes doxorubicin resistance",
+        "tnbc_relevance": "Promotes anthracycline (doxorubicin) resistance — relevant to AC phase of KEYNOTE-522 regimen",
+        "therapeutic_implication": "Monitor clinical response to AC phase; if inadequate response, escalate to platinum (carboplatin — which is not miR-221 resistance pathway); supports including carboplatin in the neoadjuvant regimen",
+        "evidence_pmids": ["19240702", "28186569"]
+      }
+    ],
+    "downregulated_tumour_suppressor_miRNAs": [
+      {
+        "mirna_id": "hsa-miR-200c-3p",
+        "alias": "miR-200c",
+        "log2fc": -3.6,
+        "fdr": "7.3e-11",
+        "target_genes_derepressed": ["ZEB1", "ZEB2", "VIM", "FN1"],
+        "mechanism": "Loss of miR-200c activates ZEB1/ZEB2 EMT transcription factors — epithelial-to-mesenchymal transition activated; promotes chemotherapy resistance",
+        "tnbc_relevance": "Most consistently downregulated miRNA in TNBC; loss correlates with mesenchymal phenotype, LVI (present), and chemotherapy resistance",
+        "therapeutic_implication": "Active EMT programme = higher metastatic potential; validates aggressive systemic treatment; miR-200c restoration under investigation as a sensitiser to chemotherapy",
+        "evidence_pmids": ["22020125", "24648345"]
+      },
+      {
+        "mirna_id": "hsa-let-7a-5p",
+        "alias": "let-7a",
+        "log2fc": -2.4,
+        "fdr": "1.1e-6",
+        "target_genes_derepressed": ["KRAS", "NRAS", "c-MYC", "HMGA2", "IL-6"],
+        "mechanism": "Founding tumour suppressor miRNA family; controls RAS oncogene and stem cell self-renewal; loss enriches CD44+/CD24- cancer stem cell population",
+        "tnbc_relevance": "let-7 loss drives RAS/MAPK and c-MYC activation; associated with cancer stem cell (CSC) phenotype in TNBC which contributes to chemotherapy resistance and recurrence",
+        "therapeutic_implication": "let-7-driven RAS activation adds to PI3K/MAPK pathway activity; let-7 replacement therapy (miRNA mimics) under preclinical investigation",
+        "evidence_pmids": ["21987497", "17943124"]
+      },
+      {
+        "mirna_id": "hsa-miR-34a-5p",
+        "alias": "miR-34a",
+        "log2fc": -2.2,
+        "fdr": "4.4e-6",
+        "target_genes_derepressed": ["BCL2", "CDK6", "c-MYC", "NOTCH1", "SIRT1"],
+        "mechanism": "p53 transcriptional target — loss (via TP53 R248W) eliminates p53-driven apoptosis through BCL2 upregulation and CDK6-driven cell cycle entry",
+        "tnbc_relevance": "TP53 R248W impairs p53-driven miR-34a transcription — double-hit loss of apoptotic control (mutant p53 + no miR-34a). BCL2 derepression is the functional consequence.",
+        "therapeutic_implication": "BCL2 overexpression (miR-34a loss consequence) is potentially targetable with venetoclax (BCL2 inhibitor — investigational in TNBC); miR-34a mimic (MRX34) completed Phase I before programme discontinuation",
+        "evidence_pmids": ["17679083", "25760271"]
+      },
+      {
+        "mirna_id": "hsa-miR-205-5p",
+        "alias": "miR-205",
+        "log2fc": -3.1,
+        "fdr": "2.9e-9",
+        "target_genes_derepressed": ["ZEB1", "HER3 (ERBB3)", "VEGFA"],
+        "mechanism": "Tumour suppressor; loss promotes EMT (ZEB1), HER3 signalling, and VEGF-driven angiogenesis",
+        "tnbc_relevance": "Significantly downregulated in BL1 TNBC; loss of miR-205 with concurrent ZEB1/VEGFA upregulation supports angiogenic programme and invasion in our patient",
+        "therapeutic_implication": "VEGFA upregulation via miR-205 loss supports anti-angiogenic combination therapy in metastatic setting; HER3 upregulation may contribute to resistance to certain targeted agents",
+        "evidence_pmids": ["19723655"]
+      }
+    ],
+    "circulating_mirna_liquid_biopsy": {
+      "platform": "Digital droplet PCR (ddPCR) on plasma",
+      "panel_tested": ["hsa-miR-21-5p", "hsa-miR-141-3p", "hsa-miR-200c-3p", "hsa-miR-155-5p"],
+      "findings": "miR-21 elevated 6.2-fold vs healthy control plasma; miR-200c reduced 4.1-fold. Consistent with TNBC ctRNA signature.",
+      "proposed_monitoring_plan": "Baseline + after cycle 4 NAC + post-surgery + every 3 months during follow-up (response and recurrence monitoring)"
+    },
+    "mirna_integrated_clinical_summary": "OncomiRs (miR-21, miR-155, miR-10b, miR-182, miR-221) are driving: PI3K/AKT hyperactivation (miR-21+PTEN loss), invasion and nodal metastasis (miR-10b), immune evasion-to-PD-L1 axis (miR-155), compounded BRCA1/HR deficiency (miR-182), and anthracycline resistance risk (miR-221). Tumour suppressor miRNAs (miR-200c, let-7a, miR-34a, miR-205) silenced promoting: EMT and metastasis (miR-200c, miR-205), RAS/MYC activation (let-7a), and apoptosis resistance (miR-34a). INTEGRATED IMPLICATION: The miRNA profile independently validates the aggressive biology and supports: (1) KEYNOTE-522 neoadjuvant backbone; (2) Carboplatin inclusion (HRD + miR-182 compounded BRCA1 loss); (3) PARP inhibitor (olaparib) maintenance; (4) Consideration of AKT inhibitor trial (maximal PI3K activation); (5) Liquid biopsy miRNA monitoring panel for treatment response."
+  },
+  "lncrna_profile": {
+    "platform": "Total RNA-seq (Illumina NovaSeq 6000, 150bp paired-end, 50M reads), ribo-depleted",
+    "reference": "GENCODE v44 (GRCh38); NONCODE v6.0",
+    "comparison": "Tumour vs adjacent normal + TCGA-BRCA TNBC cohort (n=183)",
+    "analysis_method": "STAR alignment + DESeq2; |log2FC| > 2; FDR < 0.05; FPKM > 1 in tumour",
+    "upregulated_oncogenic_lncrnas": [
+      {
+        "lncrna_id": "NR_003716",
+        "gene_name": "HOTAIR",
+        "locus": "Chr12q13.13",
+        "log2fc": 5.1,
+        "fdr": "6.8e-14",
+        "molecular_mechanism": "Recruits PRC2 complex (EZH2/SUZ12/EED) to silence tumour suppressor loci via H3K27 trimethylation; also recruits LSD1/CoREST for H3K4 demethylation; drives genome-wide epigenetic reprogramming",
+        "silenced_targets": ["HOXD cluster genes", "PCDH10", "JAM2", "numerous tumour suppressors"],
+        "tnbc_relevance": "5-fold overexpression predicts lymph node metastasis (consistent with our N1) and poor 5-yr OS in TNBC; HOTAIR is the most clinically validated lncRNA in breast cancer",
+        "therapeutic_implication": "HOTAIR-driven EZH2 activation — EZH2 inhibitors (tazemetostat, GSK126) may restore silenced tumour suppressors; HOTAIR indirectly suppresses BRCA1 via H3K27me3 at BRCA1 promoter — additional HR deficiency layer beyond the coding mutation",
+        "evidence_pmids": ["17671488", "22914634", "25544905"]
+      },
+      {
+        "lncrna_id": "ENSG00000228630",
+        "gene_name": "MALAT1",
+        "locus": "Chr11q13.1",
+        "log2fc": 3.8,
+        "fdr": "1.4e-10",
+        "molecular_mechanism": "Nuclear speckle scaffolding lncRNA; regulates SR protein distribution and alternative pre-mRNA splicing; promotes cell cycle G2/M; activates VEGF pathway under hypoxia",
+        "tnbc_relevance": "Upregulated in TNBC vs ER+ breast cancer; high expression correlates with LVI (present), N1 disease, and Ki-67 >60% (all present in our patient)",
+        "therapeutic_implication": "MALAT1 antisense oligonucleotides (ASOs) reduce metastasis in TNBC preclinical models; MALAT1 activates VEGF — anti-angiogenic combinations merit consideration at progression; potential serum biomarker for liquid biopsy",
+        "evidence_pmids": ["20393566", "24891333", "29706390"]
+      },
+      {
+        "lncrna_id": "ENSG00000267462",
+        "gene_name": "H19",
+        "locus": "Chr11p15.5 (maternally imprinted locus)",
+        "log2fc": 3.2,
+        "fdr": "9.2e-9",
+        "molecular_mechanism": "Imprinted lncRNA acting as ceRNA (sponge) for let-7 family miRNAs — sequesters let-7 away from target mRNAs (HMGA2, KRAS, c-MYC), allowing oncogene upregulation; also encodes miR-675 which suppresses RB1",
+        "tnbc_relevance": "H19/let-7/HMGA2 axis is a key driver of BL1 phenotype; H19 overexpression in our patient amplifies the let-7 loss already observed in miRNA profile — compounding RAS/MYC activation. H19 encodes miR-675 which suppresses RB1, creating cell cycle entry pressure.",
+        "therapeutic_implication": "H19 amplifies oncogenic consequences of let-7 downregulation — compound biomarker for aggressive disease; H19 detectable in serum as liquid biopsy marker; potential target for RNA therapeutics",
+        "evidence_pmids": ["19131496", "25526090"]
+      },
+      {
+        "lncrna_id": "NR_024340",
+        "gene_name": "NEAT1",
+        "locus": "Chr11q13.1",
+        "log2fc": 2.9,
+        "fdr": "3.5e-8",
+        "molecular_mechanism": "Core paraspeckle component; upregulated by p53 under stress (paradoxically — survives mutant p53 context via alternative regulators); activated by HIF-1alpha under hypoxia; promotes cancer stem cell maintenance via Wnt/beta-catenin",
+        "tnbc_relevance": "NEAT1 upregulated under hypoxia (rapidly growing Grade 3 TNBC); promotes CD44+/CD24- stem cell population maintenance; high expression associated with doxorubicin resistance",
+        "therapeutic_implication": "NEAT1-driven HIF-1alpha activation supports VEGF angiogenesis — anti-angiogenic combination rationale; NEAT1 knockdown sensitises TNBC cells to doxorubicin in vitro — monitoring NEAT1 during AC phase may guide response prediction",
+        "evidence_pmids": ["26503169", "30104622"]
+      },
+      {
+        "lncrna_id": "NR_002728",
+        "gene_name": "PVT1",
+        "locus": "Chr8q24.21 (co-amplified with MYC locus in TNBC)",
+        "log2fc": 2.4,
+        "fdr": "2.8e-6",
+        "molecular_mechanism": "Stabilises MYC protein by blocking ubiquitin-mediated degradation via binding to MYC-MAX complex; generates oncogenic miR-1204/1205/1206; activates AKT signalling",
+        "tnbc_relevance": "PVT1 locus co-amplified with MYC in TNBC 8q24 amplicon; stabilises MYC contributing to Ki-67 85% proliferation index",
+        "therapeutic_implication": "PVT1/MYC stabilisation is a resistance mechanism to PI3K inhibitors (MYC bypass); BET bromodomain inhibitors (JQ1, OTX015) target MYC transcription and may be particularly active in PVT1-high TNBC; potential clinical trial eligibility",
+        "evidence_pmids": ["24905167", "28591563"]
+      }
+    ],
+    "downregulated_tumour_suppressor_lncrnas": [
+      {
+        "lncrna_id": "ENSG00000254740",
+        "gene_name": "MEG3",
+        "locus": "Chr14q32.3 (maternally imprinted locus)",
+        "log2fc": -4.2,
+        "fdr": "4.1e-13",
+        "molecular_mechanism": "p53 co-activator — directly contacts p53 to enhance transcription of CDKN1A (p21), BAX, PUMA; inhibits angiogenesis via VEGF suppression; silenced by promoter hypermethylation in TNBC",
+        "tnbc_relevance": "MEG3 silencing + TP53 R248W gain-of-function = complete functional p53 pathway inactivation. Double inactivation: (1) TP53 R248W prevents normal p53 transcriptional activity; (2) MEG3 loss removes the co-activator that would rescue partial p53 function",
+        "therapeutic_implication": "Paradoxically, complete p53 pathway loss sensitises cells to DNA-damaging agents (no cell cycle arrest — cells cannot pause and repair, so DNA damage accumulates to lethal levels). Validates high-dose DNA-damaging approach: carboplatin + doxorubicin + PARP inhibition. MEG3 restoration (via demethylating agents — decitabine) under investigation.",
+        "evidence_pmids": ["23395006", "25870177"]
+      },
+      {
+        "lncrna_id": "ENSG00000264247",
+        "gene_name": "GAS5",
+        "locus": "Chr1q25.1",
+        "log2fc": -3.3,
+        "fdr": "2.7e-9",
+        "molecular_mechanism": "Acts as glucocorticoid receptor (GR) decoy — sequesters GR, preventing anti-apoptotic gene transcription; upregulates TRAIL death receptors; inhibits mTOR via ribosomal RNA interaction",
+        "tnbc_relevance": "GAS5 silenced in breast cancer; GAS5 loss reduces TRAIL-mediated apoptosis and releases mTOR from inhibition; correlates with poor prognosis in TNBC",
+        "therapeutic_implication": "GAS5 loss reduces natural immune killing efficacy via reduced TRAIL receptor expression; mTOR hyperactivation (GAS5 loss + PTEN loss + PI3K activation = triple mTOR activation) is a strong rationale for mTOR inhibitor clinical trial consideration in metastatic setting",
+        "evidence_pmids": ["21673024", "26586543"]
+      },
+      {
+        "lncrna_id": "ENSG00000132561",
+        "gene_name": "GUARDIN (LINC02454)",
+        "locus": "Chr6p22.1",
+        "log2fc": -2.6,
+        "fdr": "1.8e-6",
+        "molecular_mechanism": "Directly interacts with BRCA1 protein — scaffolds BRCA1 nuclear foci at DSB sites; protects p53 mRNA from decay; sequesters miR-23a (which targets BRCA1 3'UTR)",
+        "tnbc_relevance": "GUARDIN loss in our patient creates a triple genomic instability hit: (1) gBRCA1 coding mutation destroys BRCA1 protein function; (2) GUARDIN loss removes BRCA1 scaffolding at DSBs — would impair any residual HR activity; (3) GUARDIN loss destabilises p53 mRNA, further compounding TP53 R248W gain-of-function",
+        "therapeutic_implication": "Three-way genome guardian failure (BRCA1 + GUARDIN + TP53) = extreme genomic instability — validates most aggressive treatment strategy; GUARDIN loss is a novel biomarker enriching for PARP inhibitor + platinum sensitivity",
+        "evidence_pmids": ["29127425"]
+      },
+      {
+        "lncrna_id": "ENSG00000264247",
+        "gene_name": "PTENP1",
+        "locus": "Chr9p21.3",
+        "log2fc": -2.1,
+        "fdr": "5.5e-5",
+        "molecular_mechanism": "Functional pseudogene acting as ceRNA — shares miRNA response elements (miR-21, miR-214 binding sites) with PTEN 3'UTR; sponges these miRNAs away from PTEN mRNA, protecting PTEN expression",
+        "tnbc_relevance": "PTENP1 loss creates TRIPLE PTEN inactivation: (1) PTEN protein loss (IHC); (2) miR-21 elevation (4.2 log2FC) actively suppresses PTEN mRNA; (3) PTENP1 lncRNA no longer sponging miR-21 away from PTEN. This explains the complete PI3K/AKT pathway activation beyond what PTEN protein loss alone predicts.",
+        "therapeutic_implication": "Triple PTEN inactivation = complete PI3K/AKT pathway deregulation. This is the strongest combinatorial evidence for AKT inhibitor (ipatasertib — IPATunity130 trial; capivasertib — CAPItello-290 trial) clinical trial enrollment in this patient.",
+        "evidence_pmids": ["21308029", "25738962"]
+      }
+    ],
+    "lncrna_integrated_clinical_summary": "lncRNA profile reveals 4 complementary oncogenic mechanisms beyond DNA sequence mutations: (1) EPIGENETIC REPROGRAMMING — HOTAIR/EZH2 silences tumour suppressors and impairs BRCA1 promoter; (2) SPLICING AND PROLIFERATION — MALAT1/NEAT1 drive cell cycle entry and hypoxia adaptation; (3) ceRNA ONCOGENIC AXES — H19 amplifies let-7 loss; PVT1 stabilises MYC; PTENP1 loss creates triple PTEN inactivation (INTEGRATES WITH miRNA profile); (4) GENOME GUARDIAN FAILURE — MEG3 loss + GUARDIN loss create a 6-hit genome instability phenotype (BRCA1 coding + GUARDIN scaffolding loss + TP53 R248W + MEG3 co-activator loss + miR-34a loss + miR-182 compounding). THERAPEUTIC CONVERGENCE: The integrated miRNA + lncRNA + high-penetrance gene profile all point to the same conclusion: maximal DNA damage response deficiency driving extreme sensitivity to KEYNOTE-522 regimen, PARP inhibitors, and carboplatin."
+  },
+  "imaging": {
+    "mammography": "3.2cm irregular mass, left upper outer quadrant, BI-RADS 6",
+    "breast_mri": "3.2x2.8cm enhancing mass; 2 axillary nodes with cortical thickening",
+    "ct_chest_abdomen_pelvis": "No distant metastasis",
+    "bone_scan": "No osseous metastasis"
+  },
+  "pathology": {
+    "core_biopsy_date": "2025-01-10",
+    "histologic_grade": "Grade 3 (Nottingham 9/9)",
+    "lymphovascular_invasion": true,
+    "perineural_invasion": false,
+    "stromal_TILs_percent": 35,
+    "immune_phenotype": "Inflamed"
+  },
+  "prior_treatments": [],
+  "comorbidities": {
+    "cardiac": "None",
+    "renal": "eGFR 92 mL/min/1.73m2",
+    "hepatic": "Normal LFTs",
+    "diabetes": false,
+    "hypertension": false
+  },
+  "labs": {
+    "CBC": { "WBC": "7.2 x10^9/L", "Hgb": "12.8 g/dL", "Platelets": "285 x10^9/L", "ANC": "4.1 x10^9/L" },
+    "CMP": { "Creatinine": "0.82 mg/dL", "ALT": "28 U/L", "AST": "24 U/L", "Total_bilirubin": "0.7 mg/dL" },
+    "cardiac": { "LVEF": "65%", "EKG": "Normal sinus rhythm" }
+  },
+  "preferences": {
+    "breast_conservation_desired": true,
+    "fertility_preservation": "Not applicable",
+    "clinical_trial_interest": true
+  }
+}

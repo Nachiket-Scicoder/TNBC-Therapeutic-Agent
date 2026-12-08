@@ -1,0 +1,431 @@
+{
+  "model": "nvidia/nemotron-3-super-120b-a12b:free",
+  "total_api_calls": 17,
+  "total_input_tokens": 41283,
+  "total_output_tokens": 67438,
+  "total_reasoning_tokens": 0,
+  "total_tokens": 108721,
+  "total_cost_usd": 0.0,
+  "pipeline_elapsed_sec": 696.7,
+  "pricing": {
+    "input_per_1k_usd": 0.0,
+    "output_per_1k_usd": 0.0
+  },
+  "per_agent": [
+    {
+      "agent": "ClinicalDataAgent",
+      "calls": 2,
+      "input_tokens": 2880,
+      "output_tokens": 8392,
+      "reasoning_tokens": 0,
+      "total_tokens": 11272,
+      "cost_usd": 0.0
+    },
+    {
+      "agent": "GenomicsAgent",
+      "calls": 2,
+      "input_tokens": 2618,
+      "output_tokens": 7291,
+      "reasoning_tokens": 0,
+      "total_tokens": 9909,
+      "cost_usd": 0.0
+    },
+    {
+      "agent": "EpigenomicBiomarkerAgent",
+      "calls": 2,
+      "input_tokens": 11269,
+      "output_tokens": 14101,
+      "reasoning_tokens": 0,
+      "total_tokens": 25370,
+      "cost_usd": 0.0
+    },
+    {
+      "agent": "LiteratureRAGAgent",
+      "calls": 2,
+      "input_tokens": 4832,
+      "output_tokens": 10138,
+      "reasoning_tokens": 0,
+      "total_tokens": 14970,
+      "cost_usd": 0.0
+    },
+    {
+      "agent": "SurgicalPlanningAgent",
+      "calls": 1,
+      "input_tokens": 1038,
+      "output_tokens": 2478,
+      "reasoning_tokens": 0,
+      "total_tokens": 3516,
+      "cost_usd": 0.0
+    },
+    {
+      "agent": "RadiologyAgent",
+      "calls": 1,
+      "input_tokens": 1415,
+      "output_tokens": 2772,
+      "reasoning_tokens": 0,
+      "total_tokens": 4187,
+      "cost_usd": 0.0
+    },
+    {
+      "agent": "DrugDiscoveryAgent",
+      "calls": 1,
+      "input_tokens": 2594,
+      "output_tokens": 3887,
+      "reasoning_tokens": 0,
+      "total_tokens": 6481,
+      "cost_usd": 0.0
+    },
+    {
+      "agent": "TreatmentPlanningAgent",
+      "calls": 2,
+      "input_tokens": 4741,
+      "output_tokens": 6082,
+      "reasoning_tokens": 0,
+      "total_tokens": 10823,
+      "cost_usd": 0.0
+    },
+    {
+      "agent": "CitationEvidenceAgent",
+      "calls": 1,
+      "input_tokens": 2525,
+      "output_tokens": 6002,
+      "reasoning_tokens": 0,
+      "total_tokens": 8527,
+      "cost_usd": 0.0
+    },
+    {
+      "agent": "ReflectionAgent",
+      "calls": 3,
+      "input_tokens": 7371,
+      "output_tokens": 6295,
+      "reasoning_tokens": 0,
+      "total_tokens": 13666,
+      "cost_usd": 0.0
+    }
+  ],
+  "all_calls": [
+    {
+      "call_id": "c9057ee5",
+      "agent": "ClinicalDataAgent",
+      "type": "run",
+      "model": "nvidia/nemotron-3-super-120b-a12b:free",
+      "tokens": {
+        "input": 1525,
+        "output": 3446,
+        "reasoning": 0,
+        "total": 4971
+      },
+      "cost_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "total": 0.0
+      },
+      "elapsed_sec": 37.41,
+      "timestamp": "2026-10-03T06:44:15.888896"
+    },
+    {
+      "call_id": "bf60b6d3",
+      "agent": "ClinicalDataAgent",
+      "type": "reflection",
+      "model": "nvidia/nemotron-3-super-120b-a12b:free",
+      "tokens": {
+        "input": 1355,
+        "output": 4946,
+        "reasoning": 0,
+        "total": 6301
+      },
+      "cost_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "total": 0.0
+      },
+      "elapsed_sec": 49.23,
+      "timestamp": "2026-10-03T06:45:05.132615"
+    },
+    {
+      "call_id": "da4fc911",
+      "agent": "GenomicsAgent",
+      "type": "run",
+      "model": "nvidia/nemotron-3-super-120b-a12b:free",
+      "tokens": {
+        "input": 1275,
+        "output": 3104,
+        "reasoning": 0,
+        "total": 4379
+      },
+      "cost_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "total": 0.0
+      },
+      "elapsed_sec": 27.82,
+      "timestamp": "2026-10-03T06:45:33.031199"
+    },
+    {
+      "call_id": "767a84ea",
+      "agent": "GenomicsAgent",
+      "type": "reflection",
+      "model": "nvidia/nemotron-3-super-120b-a12b:free",
+      "tokens": {
+        "input": 1343,
+        "output": 4187,
+        "reasoning": 0,
+        "total": 5530
+      },
+      "cost_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "total": 0.0
+      },
+      "elapsed_sec": 20.93,
+      "timestamp": "2026-10-03T06:45:53.960093"
+    },
+    {
+      "call_id": "fcfcf7e5",
+      "agent": "EpigenomicBiomarkerAgent",
+      "type": "run",
+      "model": "nvidia/nemotron-3-super-120b-a12b:free",
+      "tokens": {
+        "input": 9623,
+        "output": 9323,
+        "reasoning": 0,
+        "total": 18946
+      },
+      "cost_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "total": 0.0
+      },
+      "elapsed_sec": 78.89,
+      "timestamp": "2026-10-03T06:47:12.869304"
+    },
+    {
+      "call_id": "66780eff",
+      "agent": "EpigenomicBiomarkerAgent",
+      "type": "reflection",
+      "model": "nvidia/nemotron-3-super-120b-a12b:free",
+      "tokens": {
+        "input": 1646,
+        "output": 4778,
+        "reasoning": 0,
+        "total": 6424
+      },
+      "cost_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "total": 0.0
+      },
+      "elapsed_sec": 85.24,
+      "timestamp": "2026-10-03T06:48:38.115645"
+    },
+    {
+      "call_id": "bfe4dad7",
+      "agent": "LiteratureRAGAgent",
+      "type": "run",
+      "model": "nvidia/nemotron-3-super-120b-a12b:free",
+      "tokens": {
+        "input": 3304,
+        "output": 3822,
+        "reasoning": 0,
+        "total": 7126
+      },
+      "cost_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "total": 0.0
+      },
+      "elapsed_sec": 71.65,
+      "timestamp": "2026-10-03T06:49:49.773792"
+    },
+    {
+      "call_id": "7eefad3d",
+      "agent": "LiteratureRAGAgent",
+      "type": "reflection",
+      "model": "nvidia/nemotron-3-super-120b-a12b:free",
+      "tokens": {
+        "input": 1528,
+        "output": 6316,
+        "reasoning": 0,
+        "total": 7844
+      },
+      "cost_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "total": 0.0
+      },
+      "elapsed_sec": 34.83,
+      "timestamp": "2026-10-03T06:50:24.607698"
+    },
+    {
+      "call_id": "4fac47a5",
+      "agent": "SurgicalPlanningAgent",
+      "type": "run",
+      "model": "nvidia/nemotron-3-super-120b-a12b:free",
+      "tokens": {
+        "input": 1038,
+        "output": 2478,
+        "reasoning": 0,
+        "total": 3516
+      },
+      "cost_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "total": 0.0
+      },
+      "elapsed_sec": 30.09,
+      "timestamp": "2026-10-03T06:50:54.711452"
+    },
+    {
+      "call_id": "d25cd822",
+      "agent": "RadiologyAgent",
+      "type": "run",
+      "model": "nvidia/nemotron-3-super-120b-a12b:free",
+      "tokens": {
+        "input": 1415,
+        "output": 2772,
+        "reasoning": 0,
+        "total": 4187
+      },
+      "cost_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "total": 0.0
+      },
+      "elapsed_sec": 27.69,
+      "timestamp": "2026-10-03T06:51:22.421662"
+    },
+    {
+      "call_id": "fd9321b4",
+      "agent": "DrugDiscoveryAgent",
+      "type": "run",
+      "model": "nvidia/nemotron-3-super-120b-a12b:free",
+      "tokens": {
+        "input": 2594,
+        "output": 3887,
+        "reasoning": 0,
+        "total": 6481
+      },
+      "cost_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "total": 0.0
+      },
+      "elapsed_sec": 40.53,
+      "timestamp": "2026-10-03T06:52:02.964122"
+    },
+    {
+      "call_id": "70a7d0d7",
+      "agent": "TreatmentPlanningAgent",
+      "type": "run",
+      "model": "nvidia/nemotron-3-super-120b-a12b:free",
+      "tokens": {
+        "input": 3360,
+        "output": 2547,
+        "reasoning": 0,
+        "total": 5907
+      },
+      "cost_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "total": 0.0
+      },
+      "elapsed_sec": 38.92,
+      "timestamp": "2026-10-03T06:52:41.900786"
+    },
+    {
+      "call_id": "6f7dbb7b",
+      "agent": "TreatmentPlanningAgent",
+      "type": "reflection",
+      "model": "nvidia/nemotron-3-super-120b-a12b:free",
+      "tokens": {
+        "input": 1381,
+        "output": 3535,
+        "reasoning": 0,
+        "total": 4916
+      },
+      "cost_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "total": 0.0
+      },
+      "elapsed_sec": 44.05,
+      "timestamp": "2026-10-03T06:53:25.949781"
+    },
+    {
+      "call_id": "e155f4f8",
+      "agent": "CitationEvidenceAgent",
+      "type": "run",
+      "model": "nvidia/nemotron-3-super-120b-a12b:free",
+      "tokens": {
+        "input": 2525,
+        "output": 6002,
+        "reasoning": 0,
+        "total": 8527
+      },
+      "cost_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "total": 0.0
+      },
+      "elapsed_sec": 31.68,
+      "timestamp": "2026-10-03T06:53:57.637723"
+    },
+    {
+      "call_id": "8826ace6",
+      "agent": "ReflectionAgent",
+      "type": "reflection",
+      "model": "nvidia/nemotron-3-super-120b-a12b:free",
+      "tokens": {
+        "input": 3839,
+        "output": 3191,
+        "reasoning": 0,
+        "total": 7030
+      },
+      "cost_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "total": 0.0
+      },
+      "elapsed_sec": 36.13,
+      "timestamp": "2026-10-03T06:54:33.811730"
+    },
+    {
+      "call_id": "3e0152fc",
+      "agent": "ReflectionAgent",
+      "type": "reflection",
+      "model": "nvidia/nemotron-3-super-120b-a12b:free",
+      "tokens": {
+        "input": 2299,
+        "output": 1310,
+        "reasoning": 0,
+        "total": 3609
+      },
+      "cost_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "total": 0.0
+      },
+      "elapsed_sec": 26.7,
+      "timestamp": "2026-10-03T06:55:00.517514"
+    },
+    {
+      "call_id": "aa7b228c",
+      "agent": "ReflectionAgent",
+      "type": "reflection",
+      "model": "nvidia/nemotron-3-super-120b-a12b:free",
+      "tokens": {
+        "input": 1233,
+        "output": 1794,
+        "reasoning": 0,
+        "total": 3027
+      },
+      "cost_usd": {
+        "input": 0.0,
+        "output": 0.0,
+        "total": 0.0
+      },
+      "elapsed_sec": 12.28,
+      "timestamp": "2026-10-03T06:55:12.803440"
+    }
+  ]
+}
